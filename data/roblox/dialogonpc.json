@@ -1,0 +1,122 @@
+{
+  "pasos": [
+    {
+      "parte": "Antes de empezar",
+      "i": "target",
+      "t": "Lo que vamos a lograr",
+      "s": "Vamos a poner un sensor en el mundo. Cuando te acerques y lo actives, aparece una ventana de diálogo con un botón «Cerrar» que la esconde."
+    },
+    {
+      "parte": "Antes de empezar",
+      "i": "folder-tree",
+      "t": "Así quedará tu Explorer",
+      "s": "En Workspace tendrás una Part llamada HitboxNPC con un ProximityPrompt adentro. En StarterGui tendrás DialogoGUI (ScreenGui) con un LocalScript y un Frame, y dentro del Frame un TextButton. Usa los nombres exactos: el código busca los objetos por nombre."
+    },
+    {
+      "parte": "Parte 1: El sensor",
+      "i": "box",
+      "t": "Crea HitboxNPC",
+      "s": "Inserta una Part, nómbrala HitboxNPC y colócala junto a tu NPC. Actívale Anchored para que no se mueva. Es el sensor: es la pieza que el jugador va a activar."
+    },
+    {
+      "parte": "Parte 1: El sensor",
+      "i": "hand",
+      "t": "Agrega el ProximityPrompt",
+      "s": "Dentro de HitboxNPC toca + y agrega un ProximityPrompt. Es el aviso que aparece al acercarte (con una tecla para activarlo). Si quieres, cambia ActionText a «Hablar»."
+    },
+    {
+      "parte": "Parte 2: La interfaz",
+      "i": "monitor",
+      "t": "Crea el ScreenGui",
+      "s": "En StarterGui agrega un ScreenGui y renómbralo DialogoGUI. Es la hoja donde se dibuja tu interfaz sobre la pantalla."
+    },
+    {
+      "parte": "Parte 2: La interfaz",
+      "i": "square",
+      "t": "Crea el Frame",
+      "s": "Dentro de DialogoGUI agrega un Frame y déjalo llamado Frame. Es la ventana de diálogo. Ajusta Size y Position con Scale. Luego desmarca su propiedad Visible para que empiece oculto."
+    },
+    {
+      "parte": "Parte 2: La interfaz",
+      "i": "mouse-pointer-click",
+      "t": "Crea el botón Cerrar",
+      "s": "Dentro de Frame agrega un TextButton. Déjalo con el nombre TextButton y escribe «Cerrar» en su propiedad Text. Ponlo en una esquina del Frame. Opcional: agrega un TextLabel con lo que dice tu NPC."
+    },
+    {
+      "parte": "Parte 3: El script",
+      "i": "code",
+      "t": "Crea el LocalScript y busca tus objetos",
+      "s": "Dentro de DialogoGUI agrega un LocalScript. Es Local porque la interfaz vive en el equipo del jugador. Escribe estas líneas para guardar el Frame y el botón.",
+      "donde": "LocalScript (dentro de DialogoGUI)",
+      "add": [
+        "-- Referencias a los objetos",
+        "local gui = script.Parent",
+        "local frame = gui:WaitForChild(\"Frame\")",
+        "local botonCerrar = frame:WaitForChild(\"TextButton\")"
+      ],
+      "why": "script.Parent es el padre del script, o sea DialogoGUI. WaitForChild espera a que el objeto exista y lo devuelve. Guardamos cada uno en una variable para usarlo después."
+    },
+    {
+      "parte": "Parte 3: El script",
+      "i": "code",
+      "t": "Busca el sensor",
+      "s": "Ahora busca la Part HitboxNPC en Workspace y el ProximityPrompt que tiene dentro.",
+      "donde": "LocalScript (dentro de DialogoGUI)",
+      "add": [
+        "",
+        "local hitbox = workspace:WaitForChild(\"HitboxNPC\")",
+        "local prompt = hitbox:WaitForChild(\"ProximityPrompt\")"
+      ],
+      "why": "Primero buscamos la Part en el mundo y luego el prompt dentro de ella, igual que en el Explorer."
+    },
+    {
+      "parte": "Parte 3: El script",
+      "i": "eye",
+      "t": "Muestra el diálogo",
+      "s": "Dile al prompt: «cuando te activen, muestra la ventana».",
+      "donde": "LocalScript (dentro de DialogoGUI)",
+      "add": [
+        "",
+        "-- Cuando el jugador activa el prompt, mostramos el frame",
+        "prompt.Triggered:Connect(function()",
+        "\tframe.Visible = true",
+        "end)"
+      ],
+      "why": "Triggered es un evento: se dispara cuando el jugador activa el prompt. Connect ejecuta la función cuando eso pasa. Visible = true muestra el Frame."
+    },
+    {
+      "parte": "Parte 3: El script",
+      "i": "x",
+      "t": "Cierra el diálogo",
+      "s": "Por último, el botón Cerrar esconde la ventana.",
+      "donde": "LocalScript (dentro de DialogoGUI)",
+      "add": [
+        "",
+        "-- Cuando el jugador hace clic en Cerrar, ocultamos el frame",
+        "botonCerrar.Activated:Connect(function()",
+        "\tframe.Visible = false",
+        "end)"
+      ],
+      "why": "Activated se dispara al hacer clic o tocar el botón. Visible = false esconde el Frame y todo lo que tiene dentro."
+    },
+    {
+      "parte": "Parte 4: Pruébalo",
+      "i": "play",
+      "t": "¡A probar!",
+      "s": "Presiona Play (F5) y acércate a HitboxNPC. Activa el prompt y aparece la ventana. Toca «Cerrar» y desaparece. Si algo falla, abre View → Output para ver qué línea falló."
+    },
+    {
+      "parte": "Si algo no funciona",
+      "i": "bug",
+      "t": "Errores comunes",
+      "s": "Si el Output dice «Infinite yield possible», un nombre no coincide: revisa mayúsculas y dónde está cada objeto. Si el prompt no aparece, acércate más o sube su MaxActivationDistance. Si la ventana ya se ve al iniciar, desmarca Visible en el Frame. Revisa también que el script sea LocalScript."
+    },
+    {
+      "parte": "Para recordar",
+      "i": "flag",
+      "t": "Resumen",
+      "s": "Usaste un ProximityPrompt como sensor y un LocalScript que muestra y oculta un Frame cambiando Visible. Ya sabes buscar objetos con WaitForChild y usar eventos con Connect. ¡Cambia valores y mira qué pasa!"
+    }
+  ],
+  "reto": "Haz que el diálogo muestre un texto distinto cada vez que hablas con el NPC. Pista: agrega un TextLabel al Frame y cambia su propiedad Text desde el evento Triggered. Extra: haz que el Frame se cierre solo si te alejas de HitboxNPC."
+}
