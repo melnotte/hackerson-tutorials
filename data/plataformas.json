@@ -75,6 +75,12 @@
         "icono": "video",
         "titulo": "Menú de cámaras: UI y cámara Scriptable",
         "nivel": "Medio"
+      },
+      {
+        "id": "dialogonpc",
+        "icono": "message-square",
+        "titulo": "Cuadro de diálogo de un NPC: ProximityPrompt y UI",
+        "nivel": "Fácil"
       }
     ]
   },
