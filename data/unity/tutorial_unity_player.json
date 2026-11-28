@@ -1,0 +1,175 @@
+{
+  "pasos": [
+    {
+      "parte": "Antes de empezar",
+      "i": "target",
+      "t": "Lo que vamos a lograr",
+      "s": "Tu personaje va a caer sobre una plataforma. Con la flecha izquierda se ve mirando a la izquierda. Con la derecha, mirando a la derecha. Si no tocas nada, respira (idle)."
+    },
+    {
+      "parte": "Antes de empezar",
+      "i": "folder-tree",
+      "t": "Así quedará tu Hierarchy",
+      "s": "Tendrás 2 objetos: Plataforma (con Box Collider 2D) y Player (con Rigidbody 2D, Box Collider 2D, Animator y el script PlayerController). Usa los nombres exactos: el código y el Animator los buscan por nombre."
+    },
+    {
+      "parte": "Parte 1: Tus imágenes",
+      "i": "image",
+      "t": "Convierte los PNG en Sprites",
+      "s": "En la ventana Project, selecciona todos tus PNG. En el Inspector, pon Texture Type = Sprite (2D and UI) y pulsa Apply. Si tu idle es una sola imagen con muchos dibujitos: Sprite Mode = Multiple, abre Sprite Editor y pulsa Slice."
+    },
+    {
+      "parte": "Parte 2: La plataforma",
+      "i": "square",
+      "t": "Crea la Plataforma",
+      "s": "En la Hierarchy: clic derecho, 2D Object, Sprites, Square. Llámalo Plataforma. En Transform pon Position (0, -3, 0) y Scale (10, 1, 1)."
+    },
+    {
+      "parte": "Parte 2: La plataforma",
+      "i": "shield",
+      "t": "Hazla sólida",
+      "s": "Con Plataforma seleccionada, pulsa Add Component y busca Box Collider 2D. Sin esto, tu personaje la atraviesa."
+    },
+    {
+      "parte": "Parte 3: El personaje",
+      "i": "user",
+      "t": "Crea el Player",
+      "s": "Arrastra uno de tus PNG a la escena y llámalo Player. Colócalo arriba de la plataforma, por ejemplo en (0, 0, 0), para que caiga al dar Play."
+    },
+    {
+      "parte": "Parte 3: El personaje",
+      "i": "box",
+      "t": "Dale física",
+      "s": "Add Component, Rigidbody 2D. En Constraints marca Freeze Rotation Z para que no se caiga de lado. Luego Add Component, Box Collider 2D."
+    },
+    {
+      "parte": "Parte 4: Animaciones",
+      "i": "film",
+      "t": "Crea el clip Idle",
+      "s": "Selecciona Player. Abre Window, Animation, Animation (Ctrl+6) y pulsa Create. Guárdalo como Idle. Arrastra a la línea de tiempo todas las imágenes de tu respiración, en orden. Pon Samples en 8."
+    },
+    {
+      "parte": "Parte 4: Animaciones",
+      "i": "repeat",
+      "t": "Activa el bucle del Idle",
+      "s": "En la ventana Project, haz clic en Idle (el archivo .anim) y marca Loop Time. Así la respiración nunca se detiene."
+    },
+    {
+      "parte": "Parte 4: Animaciones",
+      "i": "arrow-left",
+      "t": "Crea el clip MirandoIzquierda",
+      "s": "En la ventana Animation, abre el menú de clips (arriba a la izquierda) y elige Create New Clip. Nómbralo MirandoIzquierda. Arrastra a la línea de tiempo solo tu PNG que mira a la izquierda."
+    },
+    {
+      "parte": "Parte 4: Animaciones",
+      "i": "arrow-right",
+      "t": "Crea el clip MirandoDerecha",
+      "s": "Igual que antes: Create New Clip, nómbralo MirandoDerecha y arrastra solo tu PNG que mira a la derecha."
+    },
+    {
+      "parte": "Parte 5: El Animator",
+      "i": "sliders-horizontal",
+      "t": "Crea el parámetro Direction",
+      "s": "Abre Window, Animation, Animator. En la pestaña Parameters pulsa + y elige Int. Llámalo Direction. Significa: -1 izquierda, 0 quieto, 1 derecha."
+    },
+    {
+      "parte": "Parte 5: El Animator",
+      "i": "git-branch",
+      "t": "Conecta los 3 estados",
+      "s": "Clic derecho en Any State, Make Transition, y únelo a cada estado. Pon estas condiciones: hacia Idle, Direction Equals 0. Hacia MirandoIzquierda, Direction Equals -1. Hacia MirandoDerecha, Direction Equals 1."
+    },
+    {
+      "parte": "Parte 5: El Animator",
+      "i": "settings",
+      "t": "Ajusta las 3 flechas",
+      "s": "Haz clic en cada flecha y en el Inspector: desmarca Has Exit Time y pon Transition Duration = 0. Abre Settings y desmarca Can Transition To Self. Tip: Idle debe ser el estado naranja (clic derecho, Set as Layer Default State)."
+    },
+    {
+      "parte": "Parte 6: El script",
+      "i": "code",
+      "t": "Crea el script y las variables",
+      "s": "En la ventana Project: clic derecho, Create, C# Script. Llámalo PlayerController y arrástralo al Player. Ábrelo, borra todo y escribe esto.",
+      "donde": "PlayerController.cs",
+      "add": [
+        "using UnityEngine;",
+        "",
+        "public class PlayerController : MonoBehaviour",
+        "{",
+        "\tpublic float speed = 5f;",
+        "",
+        "\tRigidbody2D rb;",
+        "\tAnimator anim;",
+        "\tfloat input;",
+        "}"
+      ],
+      "why": "speed es qué tan rápido camina. rb es el cuerpo con física, anim es el Animator e input guarda si pulsas izquierda o derecha."
+    },
+    {
+      "parte": "Parte 6: El script",
+      "i": "search",
+      "t": "Busca los componentes",
+      "s": "Escribe esto antes de la última llave }.",
+      "donde": "PlayerController.cs",
+      "add": [
+        "",
+        "\tvoid Awake()",
+        "\t{",
+        "\t\trb = GetComponent<Rigidbody2D>();",
+        "\t\tanim = GetComponent<Animator>();",
+        "\t}"
+      ],
+      "why": "Awake corre una vez al empezar. GetComponent busca el Rigidbody2D y el Animator que ya tiene el Player."
+    },
+    {
+      "parte": "Parte 6: El script",
+      "i": "keyboard",
+      "t": "Lee las teclas",
+      "s": "Escribe esto antes de la última llave }.",
+      "donde": "PlayerController.cs",
+      "add": [
+        "",
+        "\tvoid Update()",
+        "\t{",
+        "\t\tinput = Input.GetAxisRaw(\"Horizontal\");",
+        "\t\tanim.SetInteger(\"Direction\", (int)input);",
+        "\t}"
+      ],
+      "why": "GetAxisRaw da -1 con izquierda, 1 con derecha y 0 si no tocas nada. Se lo mandamos al Animator y él cambia la imagen solo."
+    },
+    {
+      "parte": "Parte 6: El script",
+      "i": "move-horizontal",
+      "t": "Mueve al personaje",
+      "s": "Último trozo, antes de la última llave }.",
+      "donde": "PlayerController.cs",
+      "add": [
+        "",
+        "\tvoid FixedUpdate()",
+        "\t{",
+        "\t\t// Unity 6: linearVelocity. Versiones anteriores: velocity",
+        "\t\trb.linearVelocity = new Vector2(input * speed, rb.linearVelocity.y);",
+        "\t}"
+      ],
+      "why": "Esto empuja al Player a los lados. Mantiene la velocidad vertical para que la gravedad siga funcionando."
+    },
+    {
+      "parte": "Parte 7: Pruébalo",
+      "i": "play",
+      "t": "¡A probar!",
+      "s": "Guarda el script y pulsa Play. El Player cae a la plataforma y respira. Con A/D o las flechas se mueve y cambia de imagen. Si algo falla, mira la pestaña Console."
+    },
+    {
+      "parte": "Si algo no funciona",
+      "i": "bug",
+      "t": "Errores comunes",
+      "s": "Error con Input.GetAxisRaw: ve a Edit, Project Settings, Player, Active Input Handling y elige Both. Error con linearVelocity: cámbialo por velocity. Atraviesa la plataforma: usa Collider 2D y Rigidbody 2D, no los 3D. No cambia la imagen: revisa que el parámetro se llame Direction, con la D mayúscula."
+    },
+    {
+      "parte": "Para recordar",
+      "i": "flag",
+      "t": "Resumen",
+      "s": "El script solo dice hacia dónde vas. El Animator decide qué imagen mostrar. Así, cuando quieras piernas caminando, solo cambias las imágenes del clip y nada más."
+    }
+  ],
+  "reto": "Haz que tu personaje corra más rápido o más lento cambiando Speed en el Inspector. Pista: selecciona Player y prueba con 2 y con 10. Extra: haz que al dejar de moverte se quede mirando hacia el último lado (crea IdleIzquierda e IdleDerecha)."
+}
