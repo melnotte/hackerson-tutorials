@@ -95,6 +95,11 @@
         "icono": "layout-template",
         "titulo": "Menú de inicio",
         "nivel": "Fácil"
+      },
+      { "id": "playerunity",
+        "icono": "move-horizontal", 
+        "titulo": "Player 2D: movimiento, sprites e idle", 
+        "nivel": "Fácil" 
       }
     ]
   },
