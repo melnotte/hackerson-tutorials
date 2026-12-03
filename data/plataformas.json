@@ -93,6 +93,12 @@
         "icono": "backpack",
         "titulo": "Crea un Tool: objeto que se recoge y se suelta",
         "nivel": "Fácil"
+      },
+      {
+        "id": "tienda",
+        "icono": "shopping-cart",
+        "titulo": "Vende tu Tool: ServerStorage y ProximityPrompt",
+        "nivel": "Medio"
       }
     ]
   },
