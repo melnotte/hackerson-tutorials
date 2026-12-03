@@ -87,6 +87,12 @@
         "icono": "wallet",
         "titulo": "Crea el dinero de tu juego",
         "nivel": "Fácil"
+      },
+      {
+        "id": "tool",
+        "icono": "backpack",
+        "titulo": "Crea un Tool: objeto que se recoge y se suelta",
+        "nivel": "Fácil"
       }
     ]
   },
