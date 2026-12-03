@@ -1,0 +1,126 @@
+{
+  "pasos": [
+    {
+      "parte": "Antes de empezar",
+      "i": "target",
+      "t": "Lo que vamos a lograr",
+      "s": "Vamos a crear el espacio donde se guarda el dinero de cada jugador. Cuando alguien entre a tu juego, Roblox le dará una cartera con una cantidad inicial (puede ser 0, 100 o la que tú quieras). Esa cantidad aparecerá en la lista de jugadores, arriba a la derecha de la pantalla."
+    },
+    {
+      "parte": "Antes de empezar",
+      "i": "table",
+      "t": "Una estadística es una columna",
+      "s": "Imagina una tabla. Cada jugador es una fila y cada estadística es una columna. Hoy vamos a crear solo UNA columna: el dinero. Todavía no sirve para comprar ni ganar nada: solo existe y guarda un número.",
+      "tabla": {
+        "cols": ["Jugador", "Dinero"],
+        "filas": [
+          ["Ana", "100"],
+          ["Luis", "100"],
+          ["Sofía", "100"]
+        ],
+        "resalta": 1
+      }
+    },
+    {
+      "parte": "Antes de empezar",
+      "i": "folder-tree",
+      "t": "Así quedará tu Explorer",
+      "s": "En ServerScriptService tendrás un Script (no LocalScript) llamado Cartera. Es un Script normal porque el dinero lo crea y lo cuida el servidor, que es quien manda en el juego. Solo necesitas ese Script: no hay Parts ni interfaz."
+    },
+    {
+      "parte": "Parte 1: El script",
+      "i": "file-plus",
+      "t": "Crea el Script",
+      "s": "En ServerScriptService toca el botón + y agrega un Script. Renómbralo Cartera. Ábrelo con doble clic y borra el print(\"Hello world!\") que trae."
+    },
+    {
+      "parte": "Parte 2: El código",
+      "i": "users",
+      "t": "Busca el servicio de jugadores",
+      "s": "Roblox guarda a todos los jugadores en un servicio llamado Players. Lo buscamos y lo guardamos en una variable para usarlo después.",
+      "donde": "Cartera (Script en ServerScriptService)",
+      "add": [
+        "local Players = game:GetService(\"Players\")"
+      ],
+      "why": "La palabra local sirve para guardar algo en una variable y usarlo más adelante en el código. Aquí guardamos el servicio Players con el nombre Players. game:GetService(\"Players\") es la forma correcta de pedirle a Roblox ese servicio. Sin local, la variable existiría en todo el script sin control, y eso causa errores difíciles de encontrar."
+    },
+    {
+      "parte": "Parte 2: El código",
+      "i": "coins",
+      "t": "Guarda el dinero inicial",
+      "s": "Elige cuánto dinero tendrá cada jugador al entrar y guárdalo en una variable. Puedes poner 0, 100, 500 o lo que quieras.",
+      "donde": "Cartera (Script en ServerScriptService)",
+      "add": [
+        "local dinero_inicial = 100"
+      ],
+      "why": "Otra vez usamos local: guardamos el número 100 con el nombre dinero_inicial para usarlo más abajo. La ventaja es que, si algún día quieres cambiar la cantidad, solo cambias este número en un solo lugar y todo el script se entera. Usamos guion bajo (dinero_inicial) porque los nombres de variables no pueden tener espacios."
+    },
+    {
+      "parte": "Parte 2: El código",
+      "i": "user-plus",
+      "t": "Detecta cuando entra un jugador",
+      "s": "Ahora le decimos a Roblox: «cada vez que entre un jugador, ejecuta lo que está aquí dentro». Por ahora queda vacío; lo llenamos en los siguientes pasos.",
+      "donde": "Cartera (Script en ServerScriptService)",
+      "add": [
+        "",
+        "Players.PlayerAdded:Connect(function(player)",
+        "end)"
+      ],
+      "why": "PlayerAdded es un evento: se dispara cada vez que un jugador entra al juego. Connect dice «cuando pase eso, ejecuta esta función». Roblox nos da al jugador que entró en el parámetro player, así que lo que pasa dentro es para ese jugador en particular. Si entran tres jugadores, esta función se ejecuta tres veces, una por cada uno."
+    },
+    {
+      "parte": "Parte 2: El código",
+      "i": "folder",
+      "t": "Crea la carpeta leaderstats",
+      "s": "Dentro de la función, con una tabulación, escribe estas tres líneas. Crean una carpeta con un nombre muy especial y la ponen dentro del jugador.",
+      "donde": "Cartera (Script en ServerScriptService)",
+      "inside": 1,
+      "add": [
+        "\tlocal leaderstats = Instance.new(\"Folder\")",
+        "\tleaderstats.Name = \"leaderstats\"",
+        "\tleaderstats.Parent = player"
+      ],
+      "why": "Instance.new(\"Folder\") crea una carpeta nueva desde el código. La guardamos con local para poder darle un nombre y un lugar. Name = \"leaderstats\" es MUY importante: Roblox solo muestra las estadísticas en la lista de jugadores si la carpeta se llama exactamente leaderstats, todo en minúsculas. Parent = player la mete dentro del jugador. Siempre ponemos Parent al final: si no, el objeto se crea pero nunca aparece en el juego."
+    },
+    {
+      "parte": "Parte 2: El código",
+      "i": "wallet",
+      "t": "Crea el dinero",
+      "s": "Por último, crea el valor del dinero y ponlo dentro de la carpeta leaderstats. Esta es tu columna de la tabla.",
+      "donde": "Cartera (Script en ServerScriptService)",
+      "inside": 1,
+      "add": [
+        "",
+        "\tlocal dinero = Instance.new(\"IntValue\")",
+        "\tdinero.Name = \"Dinero\"",
+        "\tdinero.Value = dinero_inicial",
+        "\tdinero.Parent = leaderstats"
+      ],
+      "why": "Un IntValue es una caja que guarda un número entero (sin decimales). Name = \"Dinero\" es el nombre que verá el jugador en la lista; puedes cambiarlo a Money, Coins o el que quieras. Value = dinero_inicial llena la caja con el número que guardamos arriba. Parent = leaderstats la mete en la carpeta, y por eso aparece como columna."
+    },
+    {
+      "parte": "Parte 3: Pruébalo",
+      "i": "play",
+      "t": "¡A probar!",
+      "s": "Presiona Play (F5). Arriba a la derecha verás la lista de jugadores con tu nombre y una columna con el dinero. Debe mostrar el número que elegiste. Eso es tu estadística. Aún no puedes ganar ni gastar dinero, solo creaste el espacio donde se guarda.",
+      "tabla": {
+        "cols": ["Jugador", "Dinero"],
+        "filas": [["TuNombre", "100"]],
+        "resalta": 1
+      }
+    },
+    {
+      "parte": "Si algo no funciona",
+      "i": "bug",
+      "t": "Errores comunes",
+      "s": "Si no aparece nada en la lista, revisa que la carpeta se llame leaderstats, en minúsculas y sin espacios. Revisa que sea un Script y no un LocalScript, y que esté en ServerScriptService. Si el Output muestra un error en rojo, lee en qué línea falló: casi siempre es una letra o un paréntesis de menos."
+    },
+    {
+      "parte": "Para recordar",
+      "i": "flag",
+      "t": "Resumen",
+      "s": "Creaste una estadística para cada jugador. local guarda cosas que usarás después, como Players y dinero_inicial. PlayerAdded se ejecuta cada vez que entra alguien. leaderstats es la carpeta que Roblox muestra en la lista de jugadores, y el IntValue es una columna con un número. ¡Cambia el dinero inicial y mira qué pasa!"
+    }
+  ],
+  "reto": "Crea una segunda estadística llamada «Gemas» que empiece en 0. Pista: copia las líneas del IntValue de Dinero, cambia los nombres de la variable y de Name, y guarda un nuevo local para su valor inicial. Extra: cambia dinero_inicial a 500 y comprueba que todos los jugadores nuevos entran con esa cantidad."
+}
