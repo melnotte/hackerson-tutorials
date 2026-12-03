@@ -1,0 +1,156 @@
+{
+  "pasos": [
+    {
+      "parte": "Antes de empezar",
+      "i": "target",
+      "t": "Lo que vamos a lograr",
+      "s": "Vamos a crear un Tool: un objeto que tu personaje lleva en la mano. Aparecerá en la barra de abajo, podrás equiparlo, soltarlo y recogerlo otra vez. Hoy no tendrá poderes ni código: solo aprendes a construirlo bien. Al final le pondrás imagen y un texto."
+    },
+    {
+      "parte": "Antes de empezar",
+      "i": "package",
+      "t": "¿Qué es un Tool?",
+      "s": "Un Tool es una herramienta que el jugador puede cargar: una espada, una linterna, una pelota. Es un contenedor que guarda dentro las piezas que se ven. Su pieza más importante se llama Handle (mango): es lo que agarra la mano del personaje. Si no existe una pieza llamada Handle, el Tool no se puede sostener."
+    },
+    {
+      "parte": "Antes de empezar",
+      "i": "anchor",
+      "t": "Ancla y soldadura",
+      "s": "Son dos cosas distintas. El ancla (Anchored) clava una pieza en el mundo para que no se mueva. La soldadura une una pieza con otra para que se muevan juntas. Un Tool necesita las piezas SIN ancla (para que la mano pueda moverlas) y SOLDADAS entre sí (para que viajen juntas).",
+      "tabla": {
+        "cols": ["Idea", "Ancla", "Soldadura"],
+        "filas": [
+          ["Une la pieza a...", "El mundo", "Otra pieza"],
+          ["Resultado", "No se mueve", "Se mueven juntas"],
+          ["En nuestro Tool", "Apagada", "Encendida"]
+        ],
+        "resalta": 2
+      }
+    },
+    {
+      "parte": "Antes de empezar",
+      "i": "folder-tree",
+      "t": "Así quedará tu Explorer",
+      "s": "En StarterPack tendrás un Tool. Dentro del Tool irán tus piezas: el Handle y las que quieras, ya soldadas. Todo lo que está en StarterPack se copia a la mochila de cada jugador cuando entra. Escribe Handle exactamente así, con la H mayúscula.",
+      "tabla": {
+        "cols": ["Objeto", "Dónde va", "Qué hace"],
+        "filas": [
+          ["Tool", "StarterPack", "La herramienta completa"],
+          ["Handle", "Dentro del Tool", "Lo que agarra la mano"],
+          ["Cabeza", "Dentro del Tool", "Pieza extra soldada"],
+          ["WeldConstraint", "Dentro de una pieza", "La soldadura"]
+        ],
+        "resalta": 0
+      }
+    },
+    {
+      "parte": "Parte 1: Las piezas",
+      "i": "box",
+      "t": "Crea el Handle",
+      "s": "Inserta un Part y renómbralo Handle. Usa Size para darle forma de mango y colócalo donde lo veas bien. Ejemplo: un mango largo y delgado, como el de un martillo. Si tu objeto es otro, haz el Handle con la parte que quieras que agarre la mano."
+    },
+    {
+      "parte": "Parte 1: Las piezas",
+      "i": "shapes",
+      "t": "Crea una pieza extra",
+      "s": "Agrega otro Part, pégalo al Handle (que se toquen) y llámalo Cabeza. Cámbiale el Color para distinguirlo. Tu objeto puede tener las piezas que quieras, solo recuerda que una de ellas se llama Handle."
+    },
+    {
+      "parte": "Parte 1: Las piezas",
+      "i": "link",
+      "t": "Suelda las piezas",
+      "s": "Selecciona el Handle, mantén Ctrl y haz clic en Cabeza. En la pestaña Model toca Weld. En el Explorer aparecerá un WeldConstraint dentro de una de las piezas: esa es la soldadura. Si tienes más piezas, selecciónalas todas antes de tocar Weld."
+    },
+    {
+      "parte": "Parte 1: Las piezas",
+      "i": "anchor",
+      "t": "Quita el ancla",
+      "s": "Selecciona todas las piezas y en Properties desactiva Anchored (casilla sin marcar). Si dejas el ancla, el Tool se queda clavado y el personaje no puede sostenerlo. Si las piezas caen al suelo, no pasa nada: van soldadas y caen juntas."
+    },
+    {
+      "parte": "Parte 2: El Tool",
+      "i": "backpack",
+      "t": "Crea el Tool",
+      "s": "En el Explorer pasa el cursor sobre StarterPack, toca el botón + y agrega un Tool. Renómbralo con el nombre de tu objeto, por ejemplo Martillo. Ese nombre será el que veas en la barra."
+    },
+    {
+      "parte": "Parte 2: El Tool",
+      "i": "move",
+      "t": "Mete las piezas en el Tool",
+      "s": "En el Explorer arrastra Handle y Cabeza encima del Tool y suéltalas. Deben quedar dentro, como hijas del Tool. Dejarán de verse en el mapa: es normal, ahora viven dentro de la herramienta. Revisa que el Handle siga llamándose exactamente Handle."
+    },
+    {
+      "parte": "Parte 3: Pruébalo",
+      "i": "play",
+      "t": "Equípalo",
+      "s": "Presiona Play (F5). Abajo, en la barra, verás tu Tool con su nombre. Presiona la tecla 1 (o haz clic sobre él) para equiparlo: tu personaje lo lleva en la mano y las dos piezas se mueven juntas."
+    },
+    {
+      "parte": "Parte 3: Pruébalo",
+      "i": "hand",
+      "t": "Suéltalo y recógelo",
+      "s": "Con el Tool en la mano, presiona Backspace para soltarlo: cae al suelo frente a ti. Camina hacia él y tócalo con tu personaje: lo vuelves a recoger. Por ahora solo ves el nombre, sin imagen. Eso lo arreglamos en la siguiente parte."
+    },
+    {
+      "parte": "Parte 4: Ponle imagen",
+      "i": "image",
+      "t": "Sin imagen, solo nombre",
+      "s": "Cuando un Tool no tiene imagen, la barra solo muestra su nombre. La imagen se guarda en una propiedad llamada TextureId. Vamos a llenarla."
+    },
+    {
+      "parte": "Parte 4: Ponle imagen",
+      "i": "mouse-pointer-click",
+      "t": "Ubica tu Tool",
+      "s": "Detén la prueba. En el Explorer haz clic en tu Tool (puede estar en StarterPack, Workspace o ServerStorage). Si no ves la ventana Properties, ábrela desde la pestaña View."
+    },
+    {
+      "parte": "Parte 4: Ponle imagen",
+      "i": "search",
+      "t": "Busca TextureId",
+      "s": "En Properties busca TextureId. Es un campo vacío. Si no lo encuentras, escribe su nombre en la barra de búsqueda de Properties."
+    },
+    {
+      "parte": "Parte 4: Ponle imagen",
+      "i": "image",
+      "t": "Asigna la imagen",
+      "s": "Elige una imagen de tu galería o pega su ID con este formato: rbxassetid://TU_ID. Cambia TU_ID por el número de tu imagen. La imagen debe estar subida a Roblox y a veces tarda un momento en aparecer. Si no se ve, revisa que el ID sea el de la Imagen."
+    },
+    {
+      "parte": "Parte 4: Ponle imagen",
+      "i": "message-square",
+      "t": "Agrega un ToolTip (opcional)",
+      "s": "En la misma lista de Properties llena ToolTip con un texto corto, por ejemplo: Martillo de juguete. Ese texto aparece cuando pasas el cursor sobre el Tool en tu barra. Sirve para decirle al jugador qué es."
+    },
+    {
+      "parte": "Parte 4: Ponle imagen",
+      "i": "play",
+      "t": "¡A probar de nuevo!",
+      "s": "Presiona Play (F5). Ahora tu Tool debe mostrar la imagen en la barra. Pasa el cursor encima para ver el ToolTip. Equípalo, suéltalo y recógelo otra vez para comprobar que todo sigue funcionando."
+    },
+    {
+      "parte": "Si algo no funciona",
+      "i": "bug",
+      "t": "Errores comunes (1)",
+      "s": "Si el Tool no aparece en la barra, revisa que esté dentro de StarterPack. Si aparece pero no lo puedes sostener, revisa que la pieza se llame exactamente Handle y que no tenga Anchored activado. Si una pieza se queda tirada cuando lo equipas, olvidaste soldarla: selecciónala junto con el Handle y toca Weld."
+    },
+    {
+      "parte": "Si algo no funciona",
+      "i": "bug",
+      "t": "Errores comunes (2)",
+      "s": "Si no puedes soltarlo, selecciona el Tool y revisa que CanBeDropped esté marcado en Properties. Si la imagen no aparece, revisa que escribiste rbxassetid:// completo y que el número es el correcto. Si un objeto sigue en el suelo y no lo recoges, camina encima de su Handle."
+    },
+    {
+      "parte": "Para recordar",
+      "i": "lightbulb",
+      "t": "Así se arma cualquier Tool",
+      "s": "La receta sirve para cualquier objeto: 1) construye las piezas, 2) pon el nombre Handle a una, 3) suelda todas, 4) quita el ancla, 5) mételas en un Tool dentro de StarterPack. Una espada, una linterna o una pelota se hacen igual. Después, con scripts, les puedes dar poderes."
+    },
+    {
+      "parte": "Para recordar",
+      "i": "flag",
+      "t": "Resumen",
+      "s": "Creaste un Tool con un Handle y piezas soldadas, sin ancla. Ya sabes que el ancla fija una pieza al mundo y la soldadura une piezas entre sí. Lo probaste: se equipa, se suelta y se recoge. Le pusiste imagen con TextureId y un texto con ToolTip. ¡Cambia el Color de las piezas y mira qué pasa!"
+    }
+  ],
+  "reto": "Construye un segundo Tool con tres piezas (por ejemplo una espada: hoja, guardia y mango) y ponle su propia imagen y su propio ToolTip. Pista: suelda todas las piezas y recuerda que solo una se llama Handle. Extra: en Properties del Tool busca GripPos y cambia sus números poco a poco (de 0.5 en 0.5) para ver cómo cambia la forma en que tu personaje lo sostiene."
+}
