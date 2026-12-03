@@ -4,6 +4,10 @@ async function cargar(u){const r=await fetch(u);if(!r.ok)throw new Error(u);retu
 function aviso(m){$("#grid").textContent=m}
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 function ic(name){const i=document.createElement("i");i.setAttribute("data-lucide",name);return i}
+function tabla(t){const w=el("div","tabla");const tb=document.createElement("table");
+ const h=document.createElement("tr");t.cols.forEach((c,i)=>h.append(el("th",i===t.resalta?"hl":"",c)));tb.append(h);
+ t.filas.forEach(f=>{const r=document.createElement("tr");f.forEach((c,i)=>r.append(el("td",i===t.resalta?"hl":"",c)));tb.append(r)});
+ w.append(tb);return w}
 function tema(){document.documentElement.style.setProperty("--c",plat.color)}
  
 function tabs(){const b=$("#tabs");b.textContent="";
@@ -31,6 +35,7 @@ function dibuja(){const v=$("#view");v.textContent="";const n=tut.pasos.length;
   const r=el("div","reto");r.append(el("div","tag","Reto"),el("div","",tut.reto));f.append(r);st.append(f)}
  else{const p=tut.pasos[paso];if(p.parte)st.append(el("div","parte",p.parte));const hd=el("div","hd");const ico=el("div","ico");ico.append(ic(p.i));const tx=el("div");tx.append(el("small","","Paso "+(paso+1)+" de "+n),el("h2","",p.t));hd.append(ico,tx);st.append(hd);
   if(p.s)st.append(el("p","ayuda",p.s));
+  if(p.tabla)st.append(tabla(p.tabla));
   if(p.img){const im=document.createElement("img");im.className="shot";im.src=p.img;im.alt=p.t;im.onerror=()=>im.remove();st.append(im)}
   if(p.add){if(p.donde){const d=el("div","donde");d.append(ic("file-code"),document.createTextNode(p.donde));st.append(d)}
    const code=el("div","code");code.setAttribute("aria-label","Codigo");codigoHasta(paso).forEach(l=>{code.append(el("div","ln"+(l.n?" new":""),l.x))});
