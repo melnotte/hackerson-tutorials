@@ -29,9 +29,23 @@
     },
     {
       "parte": "Antes de empezar",
+      "i": "map-pin",
+      "t": "¿Dónde vive el Tool?",
+      "s": "Un Tool puede estar en dos lugares y cambia cuándo lo recibe el jugador. En StarterPack, cada jugador recibe una copia en su inventario apenas inicia el juego. En Workspace, el Tool está tirado en el mapa y solo lo tiene quien lo recoja. Hoy lo vamos a crear en StarterPack y al final probamos los dos.",
+      "tabla": {
+        "cols": ["Lugar", "Cuándo aparece", "Quién lo recibe"],
+        "filas": [
+          ["StarterPack", "Al iniciar el juego", "Todos los jugadores"],
+          ["Workspace", "Al tocarlo en el mapa", "El primero que lo toque"]
+        ],
+        "resalta": 0
+      }
+    },
+    {
+      "parte": "Antes de empezar",
       "i": "folder-tree",
       "t": "Así quedará tu Explorer",
-      "s": "En StarterPack tendrás un Tool. Dentro del Tool irán tus piezas: el Handle y las que quieras, ya soldadas. Todo lo que está en StarterPack se copia a la mochila de cada jugador cuando entra. Escribe Handle exactamente así, con la H mayúscula.",
+      "s": "En StarterPack tendrás un Tool. Dentro del Tool irán tus piezas: el Handle y las que quieras, ya soldadas. Escribe Handle exactamente así, con la H mayúscula.",
       "tabla": {
         "cols": ["Objeto", "Dónde va", "Qué hace"],
         "filas": [
@@ -59,7 +73,7 @@
       "parte": "Parte 1: Las piezas",
       "i": "link",
       "t": "Suelda las piezas",
-      "s": "Selecciona el Handle, mantén Ctrl y haz clic en Cabeza. En la pestaña Model toca Weld. En el Explorer aparecerá un WeldConstraint dentro de una de las piezas: esa es la soldadura. Si tienes más piezas, selecciónalas todas antes de tocar Weld."
+      "s": "Selecciona el Handle, mantén Ctrl y haz clic en Cabeza. Ve a la pestaña Modelo (Model, si tu Studio está en inglés) y toca el botón Soldadura (Weld). En el Explorer aparecerá un WeldConstraint dentro de una de las piezas: esa es la soldadura. Si tienes más piezas, selecciónalas todas antes de tocar Soldadura."
     },
     {
       "parte": "Parte 1: Las piezas",
@@ -70,8 +84,8 @@
     {
       "parte": "Parte 2: El Tool",
       "i": "backpack",
-      "t": "Crea el Tool",
-      "s": "En el Explorer pasa el cursor sobre StarterPack, toca el botón + y agrega un Tool. Renómbralo con el nombre de tu objeto, por ejemplo Martillo. Ese nombre será el que veas en la barra."
+      "t": "Crea el Tool en StarterPack",
+      "s": "En el Explorer pasa el cursor sobre StarterPack, toca el botón + y agrega un Tool. Renómbralo con el nombre de tu objeto, por ejemplo Martillo. Lo creamos en StarterPack para que todos los jugadores lo reciban al iniciar. Ese nombre será el que veas en la barra."
     },
     {
       "parte": "Parte 2: El Tool",
@@ -83,13 +97,19 @@
       "parte": "Parte 3: Pruébalo",
       "i": "play",
       "t": "Equípalo",
-      "s": "Presiona Play (F5). Abajo, en la barra, verás tu Tool con su nombre. Presiona la tecla 1 (o haz clic sobre él) para equiparlo: tu personaje lo lleva en la mano y las dos piezas se mueven juntas."
+      "s": "Presiona Play (F5). Abajo, en la barra, verás tu Tool con su nombre: lo recibiste solo por iniciar el juego, porque está en StarterPack. Presiona la tecla 1 (o haz clic sobre él) para equiparlo: tu personaje lo lleva en la mano y las dos piezas se mueven juntas."
     },
     {
       "parte": "Parte 3: Pruébalo",
       "i": "hand",
       "t": "Suéltalo y recógelo",
       "s": "Con el Tool en la mano, presiona Backspace para soltarlo: cae al suelo frente a ti. Camina hacia él y tócalo con tu personaje: lo vuelves a recoger. Por ahora solo ves el nombre, sin imagen. Eso lo arreglamos en la siguiente parte."
+    },
+    {
+      "parte": "Parte 3: Pruébalo",
+      "i": "map-pin",
+      "t": "Prueba también en Workspace",
+      "s": "Detén la prueba. En el Explorer arrastra tu Tool de StarterPack a Workspace. Busca dónde quedaron sus piezas en el mapa y asegúrate de que estén sobre el suelo. Presiona Play (F5): ahora la barra empieza vacía, porque el Tool está tirado en el mapa. Camina hasta él y tócalo: aparece en tu barra. Cuando termines, detén la prueba y arrastra el Tool de vuelta a StarterPack."
     },
     {
       "parte": "Parte 4: Ponle imagen",
@@ -131,7 +151,7 @@
       "parte": "Si algo no funciona",
       "i": "bug",
       "t": "Errores comunes (1)",
-      "s": "Si el Tool no aparece en la barra, revisa que esté dentro de StarterPack. Si aparece pero no lo puedes sostener, revisa que la pieza se llame exactamente Handle y que no tenga Anchored activado. Si una pieza se queda tirada cuando lo equipas, olvidaste soldarla: selecciónala junto con el Handle y toca Weld."
+      "s": "Si el Tool no aparece en la barra al iniciar, revisa que esté dentro de StarterPack: si está en Workspace, solo aparece cuando lo tocas. Si aparece pero no lo puedes sostener, revisa que la pieza se llame exactamente Handle y que no tenga Anchored activado. Si una pieza se queda tirada cuando lo equipas, olvidaste soldarla: selecciónala junto con el Handle y toca Soldadura."
     },
     {
       "parte": "Si algo no funciona",
@@ -143,14 +163,14 @@
       "parte": "Para recordar",
       "i": "lightbulb",
       "t": "Así se arma cualquier Tool",
-      "s": "La receta sirve para cualquier objeto: 1) construye las piezas, 2) pon el nombre Handle a una, 3) suelda todas, 4) quita el ancla, 5) mételas en un Tool dentro de StarterPack. Una espada, una linterna o una pelota se hacen igual. Después, con scripts, les puedes dar poderes."
+      "s": "La receta sirve para cualquier objeto: 1) construye las piezas, 2) pon el nombre Handle a una, 3) suelda todas, 4) quita el ancla, 5) mételas en un Tool. Si el Tool está en StarterPack, todos lo reciben al iniciar; si está en Workspace, hay que recogerlo. Una espada, una linterna o una pelota se hacen igual. Después, con scripts, les puedes dar poderes."
     },
     {
       "parte": "Para recordar",
       "i": "flag",
       "t": "Resumen",
-      "s": "Creaste un Tool con un Handle y piezas soldadas, sin ancla. Ya sabes que el ancla fija una pieza al mundo y la soldadura une piezas entre sí. Lo probaste: se equipa, se suelta y se recoge. Le pusiste imagen con TextureId y un texto con ToolTip. ¡Cambia el Color de las piezas y mira qué pasa!"
+      "s": "Creaste un Tool con un Handle y piezas soldadas, sin ancla. Ya sabes que el ancla fija una pieza al mundo y la soldadura une piezas entre sí. Sabes que en StarterPack todos lo reciben al iniciar y en Workspace se recoge del mapa. Lo probaste: se equipa, se suelta y se recoge. Le pusiste imagen con TextureId y un texto con ToolTip. ¡Cambia el Color de las piezas y mira qué pasa!"
     }
   ],
-  "reto": "Construye un segundo Tool con tres piezas (por ejemplo una espada: hoja, guardia y mango) y ponle su propia imagen y su propio ToolTip. Pista: suelda todas las piezas y recuerda que solo una se llama Handle. Extra: en Properties del Tool busca GripPos y cambia sus números poco a poco (de 0.5 en 0.5) para ver cómo cambia la forma en que tu personaje lo sostiene."
+  "reto": "Construye un segundo Tool con tres piezas (por ejemplo una espada: hoja, guardia y mango) y ponle su propia imagen y su propio ToolTip. Déjalo en Workspace para que los jugadores lo encuentren tirado, mientras el primero sigue en StarterPack. Pista: suelda todas las piezas y recuerda que solo una se llama Handle. Extra: en Properties del Tool busca GripPos y cambia sus números poco a poco (de 0.5 en 0.5) para ver cómo cambia la forma en que tu personaje lo sostiene."
 }
