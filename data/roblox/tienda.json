@@ -1,0 +1,253 @@
+{
+  "pasos": [
+    {
+      "parte": "Antes de empezar",
+      "i": "target",
+      "t": "Lo que vamos a lograr",
+      "s": "Vamos a crear una tienda. Habrá una vitrina en el mapa con un letrero «Comprar». Si tu jugador tiene dinero suficiente, el juego le cobra y le entrega el Tool en su inventario. Si no alcanza, no pasa nada. Necesitas el dinero que creaste en «Crea el dinero de tu juego» y un Tool terminado, como el de «Crea un Tool»."
+    },
+    {
+      "parte": "Antes de empezar",
+      "i": "warehouse",
+      "t": "¿Para qué sirve ServerStorage?",
+      "s": "ServerStorage es un almacén. Ahí guardas objetos que NO están en el mapa todavía y que solo aparecen cuando el código los pide: un proyectil, un trofeo o, en nuestro caso, la plantilla del Tool que vamos a vender. Los jugadores no pueden verlo ni tocarlo.",
+      "tabla": {
+        "cols": ["Lugar", "Cuándo aparece", "Ejemplo"],
+        "filas": [
+          ["StarterPack", "Al iniciar el juego", "Tu espada inicial"],
+          ["Workspace", "Ya está en el mapa", "Una vitrina"],
+          ["ServerStorage", "Cuando el código lo pide", "La plantilla a vender"]
+        ],
+        "resalta": 1
+      }
+    },
+    {
+      "parte": "Antes de empezar",
+      "i": "folder-tree",
+      "t": "Así quedará tu Explorer",
+      "s": "El Tool original se queda guardado en ServerStorage. En el mapa dejamos una Vitrina, que es solo de adorno y está anclada. Dentro de ella va el letrero y el script que hace la venta. Usa los nombres exactos, porque el código busca por nombre.",
+      "tabla": {
+        "cols": ["Objeto", "Dónde va", "Qué hace"],
+        "filas": [
+          ["Martillo (Tool)", "ServerStorage", "La plantilla que se copia"],
+          ["Vitrina (Model)", "Workspace", "El adorno que muestra el objeto"],
+          ["ProximityPrompt", "Dentro de Vitrina", "El letrero Comprar"],
+          ["Venta (Script)", "Dentro del ProximityPrompt", "Cobra y entrega"]
+        ],
+        "resalta": 0
+      }
+    },
+    {
+      "parte": "Parte 1: La mercancía",
+      "i": "move",
+      "t": "Guarda la plantilla",
+      "s": "En el Explorer arrastra tu Tool desde StarterPack (o desde Workspace) hasta ServerStorage. Tiene que quedar SOLO en ServerStorage: si se queda en StarterPack, todos lo recibirían gratis al iniciar."
+    },
+    {
+      "parte": "Parte 1: La mercancía",
+      "i": "tag",
+      "t": "Ponle un nombre único",
+      "s": "Cuando creas objetos, todos se llaman igual: Part, Tool, ScreenGui. El código no sabría a cuál te refieres. Por eso un nombre es un identificador: le dice al código exactamente a quién usar. Renombra tu Tool, por ejemplo Martillo, y recuerda cómo lo escribiste: lo necesitarás en el script."
+    },
+    {
+      "parte": "Parte 1: La mercancía",
+      "i": "copy",
+      "t": "Haz una copia para mostrar",
+      "s": "Haz clic en tu Tool dentro de ServerStorage y presiona Ctrl+C. Haz clic en Workspace y presiona Ctrl+V: aparece una copia. Abre la copia, arrastra todas sus piezas fuera, a Workspace, y borra el Tool vacío con Delete. Lo sacamos del Tool porque un Tool tirado en el mapa se recoge gratis al tocarlo."
+    },
+    {
+      "parte": "Parte 1: La mercancía",
+      "i": "layers",
+      "t": "Crea la Vitrina",
+      "s": "Selecciona todas las piezas sueltas y presiona Ctrl+G (Agrupar). Se crea un Model: renómbralo Vitrina. Luego selecciona las piezas y activa Anchored. Es un adorno: no debe caer ni moverse. Colócalo donde quieras que esté tu tienda."
+    },
+    {
+      "parte": "Parte 2: El letrero",
+      "i": "message-square",
+      "t": "Agrega el ProximityPrompt",
+      "s": "Pasa el cursor sobre Vitrina, toca el botón + y agrega un ProximityPrompt. Es un letrero que aparece cuando un jugador se acerca: en computadora se activa con la tecla E y en celular con un botón en pantalla. Al activarlo, avisa al código con un evento."
+    },
+    {
+      "parte": "Parte 2: El letrero",
+      "i": "pencil",
+      "t": "Cambia el texto del letrero",
+      "s": "Selecciona el ProximityPrompt. En Properties, ActionText dice Interact. Cámbialo por Comprar. En ObjectText puedes escribir el nombre del objeto, por ejemplo Martillo."
+    },
+    {
+      "parte": "Parte 2: El letrero",
+      "i": "file-plus",
+      "t": "Crea el Script",
+      "s": "Pasa el cursor sobre el ProximityPrompt, toca + y agrega un Script (no un LocalScript). Renómbralo Venta y borra el print(\"Hello world!\"). Es Script normal porque el dinero y ServerStorage los maneja el servidor: así nadie puede hacer trampa desde su propia computadora."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "code",
+      "t": "Busca tus objetos",
+      "s": "Guarda ServerStorage y el letrero en variables. Usamos local, como en el tutorial del dinero, para tenerlos a la mano más abajo.",
+      "donde": "Venta (Script dentro del ProximityPrompt)",
+      "add": [
+        "local ServerStorage = game:GetService(\"ServerStorage\")",
+        "local prompt = script.Parent"
+      ],
+      "why": "game:GetService(\"ServerStorage\") le pide a Roblox el almacén. script.Parent es el padre del script: como el Script está dentro del ProximityPrompt, prompt es el letrero."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "tag",
+      "t": "Nombre y precio",
+      "s": "Guarda el nombre de tu Tool y su precio. Escribe el nombre EXACTAMENTE como lo pusiste en ServerStorage.",
+      "donde": "Venta (Script dentro del ProximityPrompt)",
+      "add": [
+        "",
+        "local nombre_tool = \"Martillo\"",
+        "local precio = 50"
+      ],
+      "why": "nombre_tool es el identificador: con él el código sabe qué Tool entregar. Va entre comillas porque es texto. precio es un número, sin comillas. Si algún día cambias el precio o vendes otro Tool, solo cambias estas dos líneas."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "mouse-pointer-click",
+      "t": "Detecta cuando lo activan",
+      "s": "Ahora decimos: «cada vez que un jugador active el letrero, ejecuta lo que está aquí dentro». Por ahora queda vacío.",
+      "donde": "Venta (Script dentro del ProximityPrompt)",
+      "add": [
+        "",
+        "prompt.Triggered:Connect(function(player)",
+        "end)"
+      ],
+      "why": "Triggered es un evento: se dispara cuando alguien usa el ProximityPrompt. Connect dice «cuando pase, ejecuta esta función». Roblox nos da en player al jugador que lo activó, así que cobramos a la persona correcta."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "wallet",
+      "t": "Busca la cartera del jugador",
+      "s": "Dentro de la función, con una tabulación, busca la carpeta leaderstats que creaste en el tutorial del dinero. Si el jugador no la tiene, el script se detiene.",
+      "donde": "Venta (Script dentro del ProximityPrompt)",
+      "inside": 1,
+      "add": [
+        "\tlocal leaderstats = player:FindFirstChild(\"leaderstats\")",
+        "\tif not leaderstats then return end"
+      ],
+      "why": "No creamos otra carpeta: reutilizamos la que ya existe. FindFirstChild busca dentro del jugador un objeto por su nombre. Si no lo encuentra, da nil (nada). «if not leaderstats then return end» significa: si no existe, termina aquí."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "search",
+      "t": "Busca el dinero y la plantilla",
+      "s": "Busca el Dinero dentro de leaderstats y la plantilla del Tool dentro de ServerStorage. Si le pusiste otro nombre al dinero (Money, Coins...), escríbelo aquí igual.",
+      "donde": "Venta (Script dentro del ProximityPrompt)",
+      "inside": 1,
+      "add": [
+        "",
+        "\tlocal dinero = leaderstats:FindFirstChild(\"Dinero\")",
+        "\tlocal toolOriginal = ServerStorage:FindFirstChild(nombre_tool)"
+      ],
+      "why": "Es la misma columna de dinero que creamos antes: ahora la usamos para cobrar. La segunda línea busca en el almacén el Tool que se llama como nombre_tool. Por eso el nombre tiene que coincidir letra por letra."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "scale",
+      "t": "Evalúa: ¿alcanza el dinero?",
+      "s": "Esta es la parte más importante: evaluar. Antes de entregar nada, el código pregunta si el jugador tiene suficiente dinero. Escribe el if vacío; lo llenamos enseguida.",
+      "tabla": {
+        "cols": ["Evaluación", "Si es sí", "Si es no"],
+        "filas": [
+          ["¿Dinero ≥ precio?", "Cobra y entrega el Tool", "No cobra ni entrega"]
+        ],
+        "resalta": 1
+      },
+      "donde": "Venta (Script dentro del ProximityPrompt)",
+      "inside": 1,
+      "add": [
+        "",
+        "\tif dinero and dinero.Value >= precio then",
+        "\tend"
+      ],
+      "why": "if significa «si». Lo que está entre if y then es la pregunta. «dinero and» revisa que el dinero exista. «dinero.Value >= precio» pregunta si el dinero es mayor o igual al precio. Solo si las dos son verdad se ejecuta lo que está dentro del if."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "coins",
+      "t": "Cobra",
+      "s": "Dentro del if, con dos tabulaciones, resta el precio al dinero del jugador.",
+      "donde": "Venta (Script dentro del ProximityPrompt)",
+      "inside": 2,
+      "add": [
+        "\t\tdinero.Value = dinero.Value - precio"
+      ],
+      "why": "Primero lee cuánto dinero tiene (dinero.Value), le resta el precio y guarda el resultado en el mismo lugar. Si tenía 100 y el precio es 50, ahora tiene 50."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "backpack",
+      "t": "Entrega el Tool",
+      "s": "Haz una copia del Tool guardado y ponla en la mochila del jugador.",
+      "donde": "Venta (Script dentro del ProximityPrompt)",
+      "inside": 2,
+      "add": [
+        "\t\tlocal toolClonada = toolOriginal:Clone()",
+        "\t\ttoolClonada.Parent = player.Backpack"
+      ],
+      "why": "Clone() crea una copia idéntica. La plantilla se queda en ServerStorage, así que puedes vender el mismo Tool muchas veces. Parent = player.Backpack mete la copia en el inventario del jugador. Parent va al final, para que el objeto ya esté listo al aparecer."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "circle-x",
+      "t": "Si no alcanza",
+      "s": "Agrega un else: lo que pasa cuando la pregunta es «no». Aquí solo escribimos un mensaje en el Output.",
+      "donde": "Venta (Script dentro del ProximityPrompt)",
+      "inside": 2,
+      "add": [
+        "\telse",
+        "\t\tprint(\"No tienes dinero suficiente\")"
+      ],
+      "why": "else significa «si no». Si el dinero no alcanza, el código salta aquí: no cobra ni entrega nada. print escribe un mensaje en View → Output, para que veas que la evaluación funcionó."
+    },
+    {
+      "parte": "Parte 4: Pruébalo",
+      "i": "play",
+      "t": "¡A comprar!",
+      "s": "Presiona Play (F5). Acércate a la Vitrina hasta ver el letrero «Comprar» y presiona E. Mira la lista de jugadores: tu dinero baja y el Tool aparece en tu barra. Compra otra vez. Con 100 de dinero y precio 50 puedes comprar dos veces.",
+      "tabla": {
+        "cols": ["Intento", "Dinero antes", "Resultado"],
+        "filas": [
+          ["1", "100", "Compra: te quedan 50"],
+          ["2", "50", "Compra: te quedan 0"],
+          ["3", "0", "No alcanza: no compra"]
+        ],
+        "resalta": 2
+      }
+    },
+    {
+      "parte": "Parte 4: Pruébalo",
+      "i": "circle-x",
+      "t": "Prueba sin dinero",
+      "s": "Intenta comprar una tercera vez, con 0 de dinero. No debe pasar nada: ni se cobra ni recibes otro Tool. Abre View → Output y verás el mensaje «No tienes dinero suficiente». Esa es la evaluación funcionando."
+    },
+    {
+      "parte": "Si algo no funciona",
+      "i": "bug",
+      "t": "Errores comunes (1)",
+      "s": "Si no aparece el letrero, revisa que el ProximityPrompt esté dentro de Vitrina y acércate de frente. Si presionas E y no pasa nada, revisa que Venta sea un Script (no LocalScript) y que esté dentro del ProximityPrompt. Si recibes el Tool sin pagar, tu Tool sigue en StarterPack o en Workspace: debe estar solo en ServerStorage."
+    },
+    {
+      "parte": "Si algo no funciona",
+      "i": "bug",
+      "t": "Errores comunes (2)",
+      "s": "Si el Output dice «attempt to index nil with 'Clone'», el nombre de nombre_tool no coincide con el de ServerStorage: compara mayúsculas y espacios. Si te cobra pero no pasa nada con el dinero, revisa que el nombre «Dinero» del script sea igual al de tu estadística."
+    },
+    {
+      "parte": "Para recordar",
+      "i": "lightbulb",
+      "t": "Así se arma cualquier tienda",
+      "s": "La receta sirve para vender cualquier cosa: 1) guarda la plantilla en ServerStorage con un nombre único, 2) pon un adorno anclado en el mapa, 3) agrégale un ProximityPrompt, 4) en el script, busca el dinero del jugador, 5) evalúa si alcanza, 6) si sí, cobra y entrega una copia; si no, no pasa nada."
+    },
+    {
+      "parte": "Para recordar",
+      "i": "flag",
+      "t": "Resumen",
+      "s": "Guardaste la plantilla de un Tool en ServerStorage y le diste un nombre único. Pusiste una Vitrina de adorno con un ProximityPrompt. Tu script busca el dinero que ya existía, evalúa con if si alcanza, y con Clone entrega una copia a la mochila. ¡Cambia el precio y mira qué pasa!"
+    }
+  ],
+  "reto": "Crea una segunda vitrina que venda otro Tool con otro precio. Pista: guarda el segundo Tool en ServerStorage con su propio nombre, copia la Vitrina y cambia nombre_tool y precio en su Script. Extra: en el ProximityPrompt cambia HoldDuration a 1 para que el jugador tenga que mantener presionado un segundo para comprar."
+}
