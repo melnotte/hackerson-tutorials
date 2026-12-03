@@ -81,6 +81,12 @@
         "icono": "message-square",
         "titulo": "Cuadro de diálogo de un NPC: ProximityPrompt y UI",
         "nivel": "Fácil"
+      },
+      {
+        "id": "cartera",
+        "icono": "wallet",
+        "titulo": "Crea el dinero de tu juego",
+        "nivel": "Fácil"
       }
     ]
   },
