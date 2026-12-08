@@ -105,6 +105,18 @@
         "icono": "gem",
         "titulo": "Game Pass vs Developer Product: vende con Robux",
         "nivel": "Medio"
+      },
+      {
+        "id": "tweenplataforma",
+        "icono": "move-vertical",
+        "titulo": "Plataforma que sube y baja: TweenService",
+        "nivel": "Fácil"
+      },
+      {
+        "id": "arbolnavidad",
+        "icono": "tree-pine",
+        "titulo": "Árbol de Navidad con luces: TweenService",
+        "nivel": "Medio"
       }
     ]
   },
