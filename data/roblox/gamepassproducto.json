@@ -1,0 +1,389 @@
+{
+  "pasos": [
+    {
+      "parte": "Antes de empezar",
+      "i": "target",
+      "t": "Lo que vamos a lograr",
+      "s": "Vamos a vender DOS de tus Tools con Robux: uno como Game Pass y otro como Developer Product. Tendrás dos vendedores en el mapa. Cada uno abre la ventana de compra de Roblox, y cuando pagas, recibes tu Tool. Necesitas dos Tools terminados, como el de «Crea un Tool»."
+    },
+    {
+      "parte": "Antes de empezar",
+      "i": "scale",
+      "t": "Game Pass vs Developer Product",
+      "s": "Los dos se crean en el Creator Hub y se pagan con Robux. La diferencia es cuántas veces se pueden comprar. Un Game Pass es como una llave: lo compras una vez y es tuyo para siempre. Un Developer Product es como una tarjeta de recarga: lo compras, lo usas, y si quieres otro, pagas otra vez.",
+      "tabla": {
+        "cols": ["", "Game Pass", "Developer Product"],
+        "filas": [
+          ["¿Cuántas veces se compra?", "Una sola vez", "Todas las veces que quieras"],
+          ["¿Se queda para siempre?", "Sí, Roblox recuerda que lo compraste", "No, se usa y se acaba"],
+          ["Ejemplos", "Pase VIP, espada especial, doble salto", "Monedas, una poción, una vida extra"],
+          ["¿Dónde se crea en el Creator Hub?", "Monetización → Pases", "Monetización → Productos para desarrolladores"]
+        ],
+        "resalta": 1
+      }
+    },
+    {
+      "parte": "Antes de empezar",
+      "i": "folder-tree",
+      "t": "Así quedará tu Explorer",
+      "s": "Los dos Tools se guardan en ServerStorage, que es la bodega. En el mapa pones dos vendedores, cada uno con su ProximityPrompt. Y un solo Script en ServerScriptService hace todo el trabajo. Usa los nombres exactos, porque el código busca por nombre.",
+      "tabla": {
+        "cols": ["Objeto", "Dónde va", "Qué hace"],
+        "filas": [
+          ["Espada (Tool)", "ServerStorage", "La que vendes como Game Pass"],
+          ["Martillo (Tool)", "ServerStorage", "La que vendes como Developer Product"],
+          ["VendedorPase (Part)", "Workspace", "Vende el Game Pass"],
+          ["VendedorProducto (Part)", "Workspace", "Vende el Developer Product"],
+          ["Tienda (Script)", "ServerScriptService", "Cobra y entrega los dos"]
+        ],
+        "resalta": 0
+      }
+    },
+    {
+      "parte": "Parte 1: Crea tus dos productos",
+      "i": "ticket",
+      "t": "Crea el Game Pass",
+      "s": "En el Creator Hub entra a tu experiencia: Monetización, Pases. Crea uno nuevo, ponle nombre y foto, y actívalo en venta con un precio en Robux. Este será el de tu primer Tool."
+    },
+    {
+      "parte": "Parte 1: Crea tus dos productos",
+      "i": "hash",
+      "t": "Copia el ID del pase",
+      "s": "Abre tu pase. El ID es el número largo que sale en la dirección de la página. Cópialo y guárdalo en un papel o en un bloc de notas: lo usarás en el Script."
+    },
+    {
+      "parte": "Parte 1: Crea tus dos productos",
+      "i": "coins",
+      "t": "Crea el Developer Product",
+      "s": "En el Creator Hub, en tu experiencia: Monetización, Productos para desarrolladores. Crea uno nuevo, ponle nombre y un precio en Robux. Este será el de tu segundo Tool."
+    },
+    {
+      "parte": "Parte 1: Crea tus dos productos",
+      "i": "hash",
+      "t": "Copia el ID del producto",
+      "s": "Abre tu producto y copia su ID. Ahora tienes DOS números distintos: el del pase y el del producto. No los mezcles."
+    },
+    {
+      "parte": "Parte 2: Prepara el mapa",
+      "i": "package",
+      "t": "Guarda los dos Tools",
+      "s": "Arrastra tus dos Tools a ServerStorage. Renómbralos: Espada (el del pase) y Martillo (el del producto). Puedes usar otros nombres, pero recuérdalos bien. No los dejes en StarterPack: ahí todos los reciben gratis."
+    },
+    {
+      "parte": "Parte 2: Prepara el mapa",
+      "i": "store",
+      "t": "Crea el vendedor del pase",
+      "s": "Pon una Part en el mapa y renómbrala VendedorPase. Dentro de la Part toca +, agrega un ProximityPrompt y en ActionText escribe: Comprar pase."
+    },
+    {
+      "parte": "Parte 2: Prepara el mapa",
+      "i": "store",
+      "t": "Crea el vendedor del producto",
+      "s": "Pon otra Part, más allá, y renómbrala VendedorProducto. Dentro agrega un ProximityPrompt y en ActionText escribe: Comprar."
+    },
+    {
+      "parte": "Parte 2: Prepara el mapa",
+      "i": "file-plus",
+      "t": "Crea el Script",
+      "s": "En ServerScriptService toca +, agrega un Script (el normal, no LocalScript) y renómbralo Tienda. Bórrale el print(\"Hello world!\"). Es Script normal porque las compras las cuida el servidor."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "keyboard",
+      "t": "Trae los servicios",
+      "s": "Abre el Script Tienda. Escribe estas 3 líneas tú mismo.",
+      "donde": "Tienda (Script en ServerScriptService)",
+      "add": [
+        "local MarketplaceService = game:GetService(\"MarketplaceService\")",
+        "local ServerStorage = game:GetService(\"ServerStorage\")",
+        "local Players = game:GetService(\"Players\")"
+      ],
+      "why": "Un servicio es una herramienta de Roblox. MarketplaceService maneja las compras, ServerStorage es la bodega y Players tiene a todos los jugadores."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "hash",
+      "t": "Guarda tus IDs y nombres",
+      "s": "Escribe estas 4 líneas. Cambia los números por tus IDs, y los nombres por los de tus Tools. Todo lo que cambias está en este paso.",
+      "donde": "Tienda (Script en ServerScriptService)",
+      "add": [
+        "",
+        "local idPase = 111111111",
+        "local idProducto = 222222222",
+        "local toolPase = \"Espada\"",
+        "local toolProducto = \"Martillo\""
+      ],
+      "why": "Guardamos todo arriba, en un solo lugar. Los IDs son números, sin comillas. Los nombres de los Tools son texto, entre comillas, y deben ser IGUALITOS a los de ServerStorage."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "store",
+      "t": "Busca los dos letreros",
+      "s": "Escribe estas 2 líneas para guardar los ProximityPrompt de tus vendedores.",
+      "donde": "Tienda (Script en ServerScriptService)",
+      "add": [
+        "",
+        "local letreroPase = workspace.VendedorPase.ProximityPrompt",
+        "local letreroProducto = workspace.VendedorProducto.ProximityPrompt"
+      ],
+      "why": "workspace.VendedorPase.ProximityPrompt es un camino: del mapa, a la Part VendedorPase, y de ahí a su letrero. Así este mismo Script puede escuchar a los dos vendedores."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "gift",
+      "t": "Función: dar el Tool del pase",
+      "s": "Escribe las 3 líneas. Una función es una receta guardada con nombre; la llamaremos cuando haga falta.",
+      "donde": "Tienda (Script en ServerScriptService)",
+      "add": [
+        "",
+        "local function darToolPase(jugador)",
+        "end"
+      ],
+      "why": "darToolPase es el nombre de la receta. Cuando la llamemos le diremos a quién dar el Tool, y ese jugador llegará en la palabra jugador."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "search",
+      "t": "Busca el Tool",
+      "s": "Escribe dentro de la función, con Tab.",
+      "donde": "Tienda (Script en ServerScriptService)",
+      "inside": 1,
+      "add": [
+        "\tlocal herramienta = ServerStorage:FindFirstChild(toolPase)"
+      ],
+      "why": "Va a la bodega y busca el Tool por su nombre."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "save",
+      "t": "Guárdalo para siempre",
+      "s": "Escribe dentro de la función, con Tab.",
+      "donde": "Tienda (Script en ServerScriptService)",
+      "inside": 1,
+      "add": [
+        "\therramienta:Clone().Parent = jugador.StarterGear"
+      ],
+      "why": "Clone hace una copia. StarterGear es la mochila que se rellena cada vez que reapareces. Por eso el Tool de un Game Pass no se pierde cuando mueres."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "backpack",
+      "t": "Dalo ahora mismo",
+      "s": "Escribe dentro de la función, con Tab.",
+      "donde": "Tienda (Script en ServerScriptService)",
+      "inside": 1,
+      "add": [
+        "\therramienta:Clone().Parent = jugador.Backpack"
+      ],
+      "why": "Backpack es la mochila de ahora. Así ves el Tool apenas compras, sin esperar a reaparecer."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "hand",
+      "t": "Cuando usen el vendedor del pase",
+      "s": "Escribe las 3 líneas fuera de la función, al final del Script.",
+      "donde": "Tienda (Script en ServerScriptService)",
+      "add": [
+        "",
+        "letreroPase.Triggered:Connect(function(jugador)",
+        "end)"
+      ],
+      "why": "Triggered pasa cuando un jugador mantiene la tecla del ProximityPrompt. Connect dice «cuando pase, ejecuta esta función». jugador es quien lo usó."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "shield-question",
+      "t": "¿Ya tiene el pase?",
+      "s": "Escribe dentro, con Tab. Son 2 líneas.",
+      "donde": "Tienda (Script en ServerScriptService)",
+      "inside": 1,
+      "add": [
+        "\tlocal loTiene = MarketplaceService:UserOwnsGamePassAsync(jugador.UserId, idPase)",
+        "\tif loTiene then return end"
+      ],
+      "why": "UserOwnsGamePassAsync le pregunta a Roblox si este jugador ya compró el pase. loTiene es true o false. Si ya lo tiene, salimos: un Game Pass no se vende dos veces."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "shopping-cart",
+      "t": "Muestra la compra del pase",
+      "s": "Escribe dentro, con Tab.",
+      "donde": "Tienda (Script en ServerScriptService)",
+      "inside": 1,
+      "add": [
+        "\tMarketplaceService:PromptGamePassPurchase(jugador, idPase)"
+      ],
+      "why": "Abre la ventana de Roblox para pagar el pase con Robux."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "receipt",
+      "t": "Cuando termine la compra del pase",
+      "s": "Escribe las 3 líneas fuera de la función anterior, al final del Script.",
+      "donde": "Tienda (Script en ServerScriptService)",
+      "add": [
+        "",
+        "MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(jugador, idCompra, compro)",
+        "end)"
+      ],
+      "why": "Pasa cuando se cierra la ventana de compra. compro es true si de verdad pagaron y false si cancelaron."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "gift",
+      "t": "Si pagó, dale el Tool",
+      "s": "Escribe dentro, con Tab. Son 3 líneas.",
+      "donde": "Tienda (Script en ServerScriptService)",
+      "inside": 1,
+      "add": [
+        "\tif compro and idCompra == idPase then",
+        "\t\tdarToolPase(jugador)",
+        "\tend"
+      ],
+      "why": "Solo damos el Tool si pagaron (compro) y si lo que compraron fue nuestro pase (idCompra == idPase). Dos signos igual == preguntan «¿son iguales?»."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "door-open",
+      "t": "Cuando entra un jugador",
+      "s": "Escribe las 3 líneas al final del Script. Aquí le devolvemos lo que ya compró antes.",
+      "donde": "Tienda (Script en ServerScriptService)",
+      "add": [
+        "",
+        "Players.PlayerAdded:Connect(function(jugador)",
+        "end)"
+      ],
+      "why": "PlayerAdded pasa cada vez que alguien entra al juego. Un Game Pass es para siempre, así que si mañana vuelve a entrar, su Tool tiene que estar esperándolo."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "shield-question",
+      "t": "¿Compró el pase antes?",
+      "s": "Escribe dentro, con Tab. Son 3 líneas.",
+      "donde": "Tienda (Script en ServerScriptService)",
+      "inside": 1,
+      "add": [
+        "\tlocal loTiene = MarketplaceService:UserOwnsGamePassAsync(jugador.UserId, idPase)",
+        "\tif loTiene then",
+        "\t\tdarToolPase(jugador)",
+        "\tend"
+      ],
+      "why": "Es la misma pregunta de antes. Si Roblox dice que sí lo compró, llamamos a la función y recibe su Tool."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "hand",
+      "t": "Cuando usen el vendedor del producto",
+      "s": "Ahora el Developer Product. Escribe las 3 líneas al final del Script.",
+      "donde": "Tienda (Script en ServerScriptService)",
+      "add": [
+        "",
+        "letreroProducto.Triggered:Connect(function(jugador)",
+        "end)"
+      ],
+      "why": "Lo mismo que con el pase, pero para el otro vendedor."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "shopping-cart",
+      "t": "Muestra la compra del producto",
+      "s": "Escribe dentro, con Tab. Fíjate que aquí NO preguntamos si ya lo tiene.",
+      "donde": "Tienda (Script en ServerScriptService)",
+      "inside": 1,
+      "add": [
+        "\tMarketplaceService:PromptProductPurchase(jugador, idProducto)"
+      ],
+      "why": "Abre la ventana para pagar el producto. No revisamos si ya lo compró porque un Developer Product se puede comprar muchas veces. Esa es la diferencia con el pase."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "receipt",
+      "t": "El recibo de la compra",
+      "s": "Escribe las 3 líneas al final del Script. Ojo: aquí es un signo igual =, no Connect.",
+      "donde": "Tienda (Script en ServerScriptService)",
+      "add": [
+        "",
+        "MarketplaceService.ProcessReceipt = function(recibo)",
+        "end"
+      ],
+      "why": "Cuando alguien paga un Developer Product, Roblox le entrega a tu código un recibo. Tu trabajo es entregar el producto y avisar que ya lo hiciste. Un juego solo puede tener UN ProcessReceipt, y es este."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "users",
+      "t": "Busca a quién pagó",
+      "s": "Escribe dentro, con Tab. Son 2 líneas.",
+      "donde": "Tienda (Script en ServerScriptService)",
+      "inside": 1,
+      "add": [
+        "\tlocal jugador = Players:GetPlayerByUserId(recibo.PlayerId)",
+        "\tif not jugador then return Enum.ProductPurchaseDecision.NotProcessedYet end"
+      ],
+      "why": "El recibo trae el número del jugador que pagó, y GetPlayerByUserId lo busca. Si ya se salió del juego, respondemos «todavía no» y Roblox vuelve a intentarlo más tarde. Así nadie pierde lo que pagó."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "gift",
+      "t": "Dale el Tool",
+      "s": "Escribe dentro, con Tab. Son 2 líneas.",
+      "donde": "Tienda (Script en ServerScriptService)",
+      "inside": 1,
+      "add": [
+        "\tlocal herramienta = ServerStorage:FindFirstChild(toolProducto)",
+        "\therramienta:Clone().Parent = jugador.Backpack"
+      ],
+      "why": "Buscamos el Tool en la bodega y le damos una copia, solo a la Backpack. NO la ponemos en StarterGear: un Developer Product se usa y se acaba, así que si mueres, lo pierdes y tienes que comprarlo otra vez."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "circle-check",
+      "t": "Avisa que ya lo entregaste",
+      "s": "Escribe dentro, con Tab. Es la última línea del código.",
+      "donde": "Tienda (Script en ServerScriptService)",
+      "inside": 1,
+      "add": [
+        "\treturn Enum.ProductPurchaseDecision.PurchaseGranted"
+      ],
+      "why": "Le dice a Roblox: «ya entregué el producto, la compra terminó». Si no escribes esto, Roblox cree que falló y puede intentar de nuevo."
+    },
+    {
+      "parte": "Parte 4: Pruébalo",
+      "i": "play",
+      "t": "¡A probar los dos!",
+      "s": "Presiona Play (F5). Acércate a VendedorPase, mantén la tecla E y confirma la compra: la Espada aparece en tu barra. Luego ve a VendedorProducto y compra el Martillo. Si vuelves a usar VendedorPase, no te lo vende otra vez; en cambio VendedorProducto sí te deja comprar otro Martillo.",
+      "tabla": {
+        "cols": ["Vendedor", "Primera compra", "Segunda compra"],
+        "filas": [
+          ["VendedorPase (Game Pass)", "Te da la Espada", "No te deja: ya la tienes"],
+          ["VendedorProducto (Developer Product)", "Te da un Martillo", "Te da otro Martillo"]
+        ],
+        "resalta": 2
+      }
+    },
+    {
+      "parte": "Parte 4: Pruébalo",
+      "i": "skull",
+      "t": "Muere y reaparece",
+      "s": "Haz que tu personaje muera (por ejemplo con Reset en el menú). Al reaparecer, la Espada sigue contigo, porque el pase es para siempre. El Martillo ya no está, porque era un Developer Product: se usó y se acabó. Esa es la diferencia que acabas de programar."
+    },
+    {
+      "parte": "Si algo no funciona",
+      "i": "bug",
+      "t": "Errores comunes",
+      "s": "Abre View → Output y lee el mensaje rojo. Si dice «attempt to index nil with 'Clone'», el nombre del Tool no es igualito al de ServerStorage (revisa mayúsculas). Si dice «VendedorPase is not a valid member of Workspace», revisa el nombre de la Part. Si la ventana de compra no abre o dice que no está disponible, revisa que el ID sea el correcto, que el pase esté en venta y que tu experiencia esté publicada. Y revisa que no hayas puesto el ID del pase en el lugar del producto."
+    },
+    {
+      "parte": "Para recordar",
+      "i": "lightbulb",
+      "t": "¿Cuál uso para mi juego?",
+      "s": "Hazte una pregunta: ¿el jugador querría pagar esto una sola vez y tenerlo siempre, o querría volver a pagar cada vez que lo necesita? Si es una sola vez, es Game Pass. Si lo vuelve a necesitar una y otra vez, es Developer Product."
+    },
+    {
+      "parte": "Para recordar",
+      "i": "flag",
+      "t": "Resumen",
+      "s": "Creaste un Game Pass y un Developer Product en el Creator Hub y copiaste sus IDs. Guardaste dos Tools en ServerStorage y pusiste dos vendedores con ProximityPrompt. Con un solo Script cobras con PromptGamePassPurchase y PromptProductPurchase, y entregas cada Tool con Clone. El Game Pass se queda para siempre gracias a StarterGear y PlayerAdded; el Developer Product se entrega con ProcessReceipt y se puede comprar muchas veces."
+    }
+  ],
+  "reto": "Cambia el Tool del Game Pass por otro tuyo: ¿cuántas líneas tuviste que cambiar? (Pista: solo una, la de toolPase). Extra: cambia el Developer Product para que dé DOS Martillos en vez de uno. ¿Qué línea tendrías que repetir?"
+}
