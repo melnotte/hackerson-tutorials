@@ -1,0 +1,273 @@
+{
+  "pasos": [
+    {
+      "parte": "Antes de empezar",
+      "i": "tree-pine",
+      "t": "Lo que vamos a lograr",
+      "s": "Vamos a construir un arbolito de Navidad con luces que parpadean y cambian de color, cada una a su propio ritmo. Sí se puede con TweenService: animaremos dos propiedades a la vez, el Color y la Transparency (qué tan visible es). Te recomendamos hacer primero «Plataforma que sube y baja: TweenService», porque aquí usamos la misma idea."
+    },
+    {
+      "parte": "Antes de empezar",
+      "i": "eye",
+      "t": "Opacidad y Transparency",
+      "s": "En Roblox no existe «opacidad»: existe Transparency, que es lo contrario. Con 0 la pieza se ve completa, y con 1 desaparece. Nuestras luces van a ir de 0 (encendida) a 0.8 (tenue), una y otra vez.",
+      "tabla": {
+        "cols": ["Transparency", "Cómo se ve la pieza", "En nuestra luz"],
+        "filas": [
+          ["0", "Se ve completa", "Luz encendida"],
+          ["0.8", "Casi invisible", "Luz tenue"],
+          ["1", "Invisible", "Luz apagada del todo"]
+        ],
+        "resalta": 0
+      }
+    },
+    {
+      "parte": "Antes de empezar",
+      "i": "folder-tree",
+      "t": "Así quedará tu Explorer",
+      "s": "Todo el árbol va junto en un Model llamado Arbol. Las luces van en una Folder llamada Luces, y el Script va aparte, directamente dentro de Arbol (no dentro de Luces). Usa los nombres exactos, porque el código busca por nombre.",
+      "tabla": {
+        "cols": ["Objeto", "Dónde va", "Qué es"],
+        "filas": [
+          ["Arbol (Model)", "Workspace", "Todo el árbol junto"],
+          ["Tronco y 3 Hojas (Part)", "Dentro de Arbol", "El árbol de adorno"],
+          ["Luces (Folder)", "Dentro de Arbol", "La caja donde van las luces"],
+          ["Luz (Part)", "Dentro de Luces", "Cada bolita; habrá varias copias"],
+          ["Brillar (Script)", "Dentro de Arbol", "Hace parpadear las luces"]
+        ],
+        "resalta": 0
+      }
+    },
+    {
+      "parte": "Parte 1: El árbol",
+      "i": "box",
+      "t": "Crea el tronco",
+      "s": "En Home toca Part. Renómbrala Tronco, ponle Size 2, 4, 2 y un color café. Actívale Anchored: así no se cae ni se mueve. Ponla en el piso."
+    },
+    {
+      "parte": "Parte 1: El árbol",
+      "i": "layers",
+      "t": "Apila tres piezas verdes",
+      "s": "Crea tres Parts verdes y apílalas sobre el tronco: la más grande abajo y la más chica arriba, así parece un árbol. Renómbralas Hojas1, Hojas2 y Hojas3, y actívales Anchored. Si tu piso está en otra altura, solo apílalas a ojo.",
+      "tabla": {
+        "cols": ["Pieza", "Size", "Altura (Y en Position)"],
+        "filas": [
+          ["Hojas1", "12, 3, 12", "5.5"],
+          ["Hojas2", "9, 3, 9", "8.5"],
+          ["Hojas3", "6, 3, 6", "11.5"]
+        ],
+        "resalta": 1
+      }
+    },
+    {
+      "parte": "Parte 1: El árbol",
+      "i": "group",
+      "t": "Agrúpalo todo",
+      "s": "Selecciona el Tronco y las tres Hojas (mantén Ctrl y haz clic en cada una) y presiona Ctrl+G. Se crea un Model: renómbralo Arbol."
+    },
+    {
+      "parte": "Parte 2: Las luces",
+      "i": "circle",
+      "t": "Crea una luz",
+      "s": "Crea una Part nueva y renómbrala Luz. En Properties ponle Shape: Ball (bolita), Size 1, 1, 1, Material: Neon (para que brille) y Anchored activado. Pásala al borde del árbol, donde se vea bien."
+    },
+    {
+      "parte": "Parte 2: Las luces",
+      "i": "folder",
+      "t": "Crea la carpeta Luces",
+      "s": "Pasa el cursor sobre Arbol, toca + y agrega una Folder. Renómbrala Luces (con L mayúscula). Arrastra tu Luz adentro de la carpeta."
+    },
+    {
+      "parte": "Parte 2: Las luces",
+      "i": "copy",
+      "t": "Haz muchas luces",
+      "s": "Selecciona la Luz y presiona Ctrl+D para duplicarla. Mueve la copia a otro lugar del árbol. Repite hasta tener unas 10 luces, repartidas por todos los lados. Todas deben quedar dentro de la carpeta Luces y con Anchored."
+    },
+    {
+      "parte": "Parte 2: Las luces",
+      "i": "file-plus",
+      "t": "Crea el Script",
+      "s": "Pasa el cursor sobre Arbol (el Model, no la carpeta), toca + y agrega un Script, el normal. Renómbralo Brillar y borra el print(\"Hello world!\"). Es Script normal para que todos los jugadores vean las luces."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "keyboard",
+      "t": "Trae TweenService y las luces",
+      "s": "Abre el Script Brillar. Escribe estas 2 líneas tú mismo.",
+      "donde": "Brillar (Script dentro de Arbol)",
+      "add": [
+        "local TweenService = game:GetService(\"TweenService\")",
+        "local luces = script.Parent.Luces"
+      ],
+      "why": "script.Parent es el padre del script: como Brillar está dentro de Arbol, es el árbol. El punto y .Luces significa «entra y busca lo que se llama Luces». Así luces es la carpeta con todas tus bolitas."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "timer",
+      "t": "Cuánto dura cada cambio",
+      "s": "Escribe esta línea.",
+      "donde": "Brillar (Script dentro de Arbol)",
+      "add": [
+        "",
+        "local info = TweenInfo.new(1)"
+      ],
+      "why": "Cada cambio, de prender o de apagar, durará 1 segundo."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "code",
+      "t": "Crea la función de una luz",
+      "s": "Escribe estas 2 líneas. Una función es una receta guardada: esta explica cómo se porta UNA luz. Después la usaremos para todas.",
+      "donde": "Brillar (Script dentro de Arbol)",
+      "add": [
+        "",
+        "local function brillar(luz)",
+        "end"
+      ],
+      "why": "brillar es el nombre de la receta. Cuando la usemos le diremos con qué luz trabajar, y esa luz llegará dentro de la palabra luz."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "shuffle",
+      "t": "Cada luz empieza distinta",
+      "s": "Escribe esta línea dentro de la función, con una tabulación.",
+      "donde": "Brillar (Script dentro de Arbol)",
+      "inside": 1,
+      "add": [
+        "\ttask.wait(math.random() * 2)"
+      ],
+      "why": "math.random() da un número al azar entre 0 y 1. Multiplicado por 2, es entre 0 y 2. Así cada luz espera un tiempo distinto antes de empezar, y no parpadean todas a la vez. Se ve más natural, como luces de verdad."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "repeat",
+      "t": "Repite para siempre",
+      "s": "Escribe estas 2 líneas dentro de la función, con una tabulación.",
+      "donde": "Brillar (Script dentro de Arbol)",
+      "inside": 1,
+      "add": [
+        "\twhile true do",
+        "\tend"
+      ],
+      "why": "while true do repite para siempre lo que está adentro: la luz seguirá prendiendo y apagando todo el tiempo que el juego esté abierto."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "palette",
+      "t": "Prepara el tween que enciende",
+      "s": "Escribe esta línea dentro del while, con dos tabulaciones. Es larga: cuida las llaves y los paréntesis.",
+      "donde": "Brillar (Script dentro de Arbol)",
+      "inside": 2,
+      "add": [
+        "\t\tlocal encender = TweenService:Create(luz, info, {Transparency = 0, Color = Color3.fromHSV(math.random(), 1, 1)})"
+      ],
+      "why": "Dentro de las llaves {} van DOS cambios a la vez: Transparency = 0 (que se vea completa) y Color = un color nuevo. Color3.fromHSV(math.random(), 1, 1) elige un color al azar: el primer número, entre 0 y 1, es el tono (todo el arcoíris), y los dos 1 son «color vivo» y «muy brillante». Así nunca salen colores apagados."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "play",
+      "t": "Enciende y espera",
+      "s": "Escribe estas 2 líneas dentro del while, con dos tabulaciones.",
+      "donde": "Brillar (Script dentro de Arbol)",
+      "inside": 2,
+      "add": [
+        "\t\tencender:Play()",
+        "\t\tencender.Completed:Wait()"
+      ],
+      "why": "Play() arranca el tween: la luz cambia de color y se hace visible. Completed:Wait() espera a que termine antes de seguir con la siguiente línea."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "eye-off",
+      "t": "Prepara el tween que apaga",
+      "s": "Escribe esta línea dentro del while, con dos tabulaciones.",
+      "donde": "Brillar (Script dentro de Arbol)",
+      "inside": 2,
+      "add": [
+        "",
+        "\t\tlocal apagar = TweenService:Create(luz, info, {Transparency = 0.8})"
+      ],
+      "why": "Aquí solo cambiamos la Transparency a 0.8: la luz se pone tenue. El color se queda como estaba."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "play",
+      "t": "Apaga y espera",
+      "s": "Escribe estas 2 líneas dentro del while, con dos tabulaciones.",
+      "donde": "Brillar (Script dentro de Arbol)",
+      "inside": 2,
+      "add": [
+        "\t\tapagar:Play()",
+        "\t\tapagar.Completed:Wait()"
+      ],
+      "why": "Lo mismo que antes, pero para apagar. Cuando termina, el while vuelve al principio: elige otro color al azar y la luz se enciende otra vez."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "list",
+      "t": "Recorre todas las luces",
+      "s": "Ahora, FUERA de la función y al final del Script, escribe estas 2 líneas.",
+      "donde": "Brillar (Script dentro de Arbol)",
+      "add": [
+        "",
+        "for _, luz in pairs(luces:GetChildren()) do",
+        "end"
+      ],
+      "why": "luces:GetChildren() da la lista de todo lo que hay dentro de la carpeta Luces. for repite lo de adentro una vez por cada luz de la lista, y luz es la luz de turno. El _ es un lugar que no usamos (el número de la luz en la lista)."
+    },
+    {
+      "parte": "Parte 3: El código",
+      "i": "zap",
+      "t": "Pon a brillar cada luz",
+      "s": "Escribe esta línea dentro del for, con una tabulación. Es la última del código.",
+      "donde": "Brillar (Script dentro de Arbol)",
+      "inside": 1,
+      "add": [
+        "\ttask.spawn(brillar, luz)"
+      ],
+      "why": "Aquí usamos la receta con cada luz. task.spawn la lanza por separado, para que todas brillen AL MISMO TIEMPO. Sin task.spawn, el código se quedaría atrapado en el while true de la primera luz y las demás nunca empezarían."
+    },
+    {
+      "parte": "Parte 4: Pruébalo",
+      "i": "play",
+      "t": "¡A probar!",
+      "s": "Presiona Play (F5) y mira tu árbol. Cada luz cambia de color y se prende y se apaga a su propio ritmo. Si te gusta cómo se ve, ¡ya tienes un árbol de Navidad!"
+    },
+    {
+      "parte": "Parte 4: Pruébalo",
+      "i": "sliders-horizontal",
+      "t": "Juega con los números",
+      "s": "Cambia un número, presiona Play y mira qué pasa.",
+      "tabla": {
+        "cols": ["Cambia esto", "Por esto", "Qué pasa"],
+        "filas": [
+          ["TweenInfo.new(1)", "TweenInfo.new(0.3)", "Parpadean muy rápido"],
+          ["TweenInfo.new(1)", "TweenInfo.new(3)", "Cambian lento y suave"],
+          ["Transparency = 0.8", "Transparency = 0.95", "Se apagan casi del todo"],
+          ["Transparency = 0.8", "Transparency = 0", "Nunca se apagan, solo cambian de color"],
+          ["math.random() * 2", "0", "Todas empiezan juntas"]
+        ],
+        "resalta": 2
+      }
+    },
+    {
+      "parte": "Si algo no funciona",
+      "i": "bug",
+      "t": "Errores comunes",
+      "s": "Abre View → Output y lee el mensaje rojo. Si dice «Luces is not a valid member», la carpeta no se llama Luces o no está dentro de Arbol. Si ninguna luz se mueve, revisa que Brillar sea un Script (no LocalScript) y que esté DENTRO de Arbol. Si el Output se queja de «Color» o «Transparency» en un Script, el Script quedó adentro de la carpeta Luces: sácalo y ponlo en Arbol. Y si solo una luz brilla, falta task.spawn."
+    },
+    {
+      "parte": "Para recordar",
+      "i": "lightbulb",
+      "t": "Un tween puede cambiar varias cosas",
+      "s": "En las llaves {} puedes poner todas las propiedades que quieras animar a la vez, separadas por comas: {Transparency = 0, Color = ...}. Y con un for y task.spawn puedes hacer que muchas piezas, cada una con su propio tween, se animen al mismo tiempo."
+    },
+    {
+      "parte": "Para recordar",
+      "i": "flag",
+      "t": "Resumen",
+      "s": "Armaste un árbol con luces en una carpeta. Escribiste una función que enciende y apaga UNA luz con dos tweens: uno cambia el Color y la Transparency, el otro solo la Transparency. Con un for recorres todas las luces, y con task.spawn las haces brillar juntas, cada una a su ritmo. ¡Felices fiestas!"
+    }
+  ],
+  "reto": "Pon una estrella amarilla en la punta del árbol que lata: que crezca y se achique para siempre. Pista: crea una Part Neon amarilla dentro de Arbol (NO dentro de Luces), con Anchored, y agrégale su propio Script. Usa la receta de «Plataforma que sube y baja», pero anima Size en lugar de Position: por ejemplo de Vector3.new(2, 2, 2) a Vector3.new(3, 3, 3). Extra: agrega más luces con Ctrl+D y comprueba que brillan solas, sin tocar el código."
+}
