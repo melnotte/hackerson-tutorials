@@ -1,0 +1,228 @@
+{
+  "pasos": [
+    {
+      "parte": "Antes de empezar",
+      "i": "target",
+      "t": "Lo que vamos a lograr",
+      "s": "Vamos a crear una plataforma que sube, espera un momento, baja, y repite todo una y otra vez. Podrás pararte encima y subir con ella. Lo haremos con código y con TweenService, la herramienta de Roblox para mover cosas del mapa de forma suave."
+    },
+    {
+      "parte": "Antes de empezar",
+      "i": "move-vertical",
+      "t": "¿Qué es un Tween?",
+      "s": "Un tween es un movimiento suave entre dos puntos. Tú le dices cómo empieza la pieza y cómo debe terminar, y Roblox calcula todo lo que pasa en medio. No solo sirve para mover: puedes animar varias propiedades de una pieza. Hoy animaremos Position, pero con la misma receta puedes animar las demás.",
+      "tabla": {
+        "cols": ["Propiedad", "Qué cambia", "Ejemplo de uso"],
+        "filas": [
+          ["Position", "Dónde está", "Plataforma que sube"],
+          ["Size", "Qué tan grande es", "Puente que se alarga"],
+          ["Transparency", "Qué tan invisible es", "Pared que se desvanece"],
+          ["Color", "De qué color es", "Piso que se pone rojo"]
+        ],
+        "resalta": 0
+      }
+    },
+    {
+      "parte": "Antes de empezar",
+      "i": "folder-tree",
+      "t": "Así quedará tu Explorer",
+      "s": "Solo necesitas dos cosas: una Part llamada Plataforma en Workspace, y dentro de ella un Script llamado Mover. Como el Script está dentro de la pieza, el código sabrá cuál mover sin buscarla. Usa los nombres exactos.",
+      "tabla": {
+        "cols": ["Objeto", "Dónde va", "Qué hace"],
+        "filas": [
+          ["Plataforma (Part)", "Workspace", "La pieza que se mueve"],
+          ["Mover (Script)", "Dentro de Plataforma", "Sube y baja la plataforma"]
+        ],
+        "resalta": 0
+      }
+    },
+    {
+      "parte": "Parte 1: La plataforma",
+      "i": "box",
+      "t": "Crea la pieza",
+      "s": "En Home toca Part para crear una pieza en el mapa. Renómbrala Plataforma. Ponle un tamaño que se vea como plataforma, por ejemplo 10, 1, 10 en Size, y un color que se note. Colócala cerca del suelo."
+    },
+    {
+      "parte": "Parte 1: La plataforma",
+      "i": "anchor",
+      "t": "Actívale Anchored",
+      "s": "Selecciona la Plataforma y activa Anchored en Properties (o el botón Anchor de la barra). Sin esto, la pieza cae al suelo al darle Play. Con Anchored se queda quieta en el aire, y nuestro código será el que la mueva."
+    },
+    {
+      "parte": "Parte 1: La plataforma",
+      "i": "file-plus",
+      "t": "Crea el Script",
+      "s": "Pasa el cursor sobre Plataforma, toca el botón + y agrega un Script (el normal, no LocalScript). Renómbralo Mover y borra el print(\"Hello world!\"). Es un Script normal para que el movimiento lo vean todos los jugadores."
+    },
+    {
+      "parte": "Parte 2: El código",
+      "i": "keyboard",
+      "t": "Trae TweenService y la pieza",
+      "s": "Abre el Script Mover. Escribe estas 2 líneas tú mismo.",
+      "donde": "Mover (Script dentro de Plataforma)",
+      "add": [
+        "local TweenService = game:GetService(\"TweenService\")",
+        "local plataforma = script.Parent"
+      ],
+      "why": "game:GetService(\"TweenService\") le pide a Roblox la herramienta de animaciones. script.Parent es el padre del script: como Mover está dentro de Plataforma, la variable plataforma es esa pieza."
+    },
+    {
+      "parte": "Parte 2: El código",
+      "i": "map-pin",
+      "t": "Guarda abajo y arriba",
+      "s": "Guarda dónde empieza la plataforma y dónde quieres que llegue. Escribe estas 2 líneas.",
+      "donde": "Mover (Script dentro de Plataforma)",
+      "add": [
+        "",
+        "local posicionAbajo = plataforma.Position",
+        "local posicionArriba = posicionAbajo + Vector3.new(0, 10, 0)"
+      ],
+      "why": "plataforma.Position es el lugar donde pusiste la pieza: ese será «abajo». Vector3.new(0, 10, 0) son tres números: izquierda-derecha, ARRIBA-ABAJO y adelante-atrás. Solo el del medio es 10, así que arriba es el mismo lugar pero 10 más alto."
+    },
+    {
+      "parte": "Parte 2: El código",
+      "i": "timer",
+      "t": "Cuánto tarda",
+      "s": "Escribe esta línea: dice cuántos segundos dura cada movimiento.",
+      "donde": "Mover (Script dentro de Plataforma)",
+      "add": [
+        "",
+        "local info = TweenInfo.new(2)"
+      ],
+      "why": "TweenInfo guarda cómo será el movimiento. Por ahora solo le damos un número: 2 segundos. Más adelante podrás agregarle un estilo para que se mueva de otras formas."
+    },
+    {
+      "parte": "Parte 2: El código",
+      "i": "wand-sparkles",
+      "t": "Prepara las dos animaciones",
+      "s": "Crea una animación para subir y otra para bajar. Escribe estas 2 líneas.",
+      "donde": "Mover (Script dentro de Plataforma)",
+      "add": [
+        "",
+        "local subir = TweenService:Create(plataforma, info, {Position = posicionArriba})",
+        "local bajar = TweenService:Create(plataforma, info, {Position = posicionAbajo})"
+      ],
+      "why": "Create recibe tres cosas: qué pieza mover (plataforma), cómo (info) y cómo debe quedar al terminar, entre llaves {}: «Position = posicionArriba». Crear la animación NO mueve nada todavía, solo la deja lista para usarse."
+    },
+    {
+      "parte": "Parte 2: El código",
+      "i": "repeat",
+      "t": "Repite para siempre",
+      "s": "Escribe estas 2 líneas. Por ahora queda vacío; lo llenamos en los siguientes pasos.",
+      "donde": "Mover (Script dentro de Plataforma)",
+      "add": [
+        "",
+        "while true do",
+        "end"
+      ],
+      "why": "while significa «mientras». true siempre es verdad, así que lo que está dentro se repite sin parar: la plataforma subirá y bajará todo el tiempo que el juego esté abierto."
+    },
+    {
+      "parte": "Parte 2: El código",
+      "i": "arrow-up",
+      "t": "Sube y espera a que llegue",
+      "s": "Escribe estas 2 líneas dentro del while, con una tabulación.",
+      "donde": "Mover (Script dentro de Plataforma)",
+      "inside": 1,
+      "add": [
+        "\tsubir:Play()",
+        "\tsubir.Completed:Wait()"
+      ],
+      "why": "Play() arranca la animación y la plataforma empieza a subir. Completed:Wait() hace que el código espere aquí hasta que termine de subir. Sin esa espera, el código seguiría de inmediato y la animación de bajar empezaría antes de tiempo."
+    },
+    {
+      "parte": "Parte 2: El código",
+      "i": "hourglass",
+      "t": "Descansa arriba",
+      "s": "Escribe esta línea dentro del while, con una tabulación.",
+      "donde": "Mover (Script dentro de Plataforma)",
+      "inside": 1,
+      "add": [
+        "\ttask.wait(1)"
+      ],
+      "why": "task.wait(1) detiene el código 1 segundo. Así la plataforma se queda un momento arriba, para que te dé tiempo de bajarte."
+    },
+    {
+      "parte": "Parte 2: El código",
+      "i": "arrow-down",
+      "t": "Baja y espera a que llegue",
+      "s": "Escribe estas 2 líneas dentro del while, con una tabulación.",
+      "donde": "Mover (Script dentro de Plataforma)",
+      "inside": 1,
+      "add": [
+        "\tbajar:Play()",
+        "\tbajar.Completed:Wait()"
+      ],
+      "why": "Es lo mismo que subir, pero con la animación de bajar. Cuando llega abajo, el while vuelve al principio y empieza otra vez."
+    },
+    {
+      "parte": "Parte 2: El código",
+      "i": "hourglass",
+      "t": "Descansa abajo",
+      "s": "Última línea. Escríbela dentro del while, con una tabulación.",
+      "donde": "Mover (Script dentro de Plataforma)",
+      "inside": 1,
+      "add": [
+        "\ttask.wait(1)"
+      ],
+      "why": "Otro segundo de descanso, ahora abajo, para que puedas subirte con calma antes de que vuelva a subir."
+    },
+    {
+      "parte": "Parte 3: Pruébalo",
+      "i": "play",
+      "t": "¡A probar!",
+      "s": "Presiona Play (F5). La plataforma sube, se queda un segundo, baja, y repite. Súbete cuando esté abajo y mira cómo te lleva arriba. Si se te cae del borde, hazla más ancha."
+    },
+    {
+      "parte": "Parte 3: Pruébalo",
+      "i": "sliders-horizontal",
+      "t": "Juega con los números",
+      "s": "Cambia un número, presiona Play y mira qué pasa. Así se aprende más rápido que leyendo.",
+      "tabla": {
+        "cols": ["Cambia esto", "Por esto", "Qué pasa"],
+        "filas": [
+          ["Vector3.new(0, 10, 0)", "Vector3.new(0, 30, 0)", "Sube mucho más alto"],
+          ["TweenInfo.new(2)", "TweenInfo.new(5)", "Se mueve más lento"],
+          ["TweenInfo.new(2)", "TweenInfo.new(0.5)", "Se mueve muy rápido"],
+          ["Vector3.new(0, 10, 0)", "Vector3.new(20, 0, 0)", "Ahora se mueve de lado"]
+        ],
+        "resalta": 2
+      }
+    },
+    {
+      "parte": "Parte 3: Pruébalo",
+      "i": "spline",
+      "t": "Dale estilo al movimiento",
+      "s": "Ahora la plataforma se mueve a velocidad constante, como un robot. Cambia la línea de TweenInfo por esta: TweenInfo.new(2, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut). Ahora arranca y frena suave, como un elevador de verdad. Prueba otros estilos cambiando la palabra Sine.",
+      "tabla": {
+        "cols": ["Estilo", "Cómo se mueve"],
+        "filas": [
+          ["Linear", "Velocidad constante, como un robot"],
+          ["Sine", "Arranca y frena suave, como un elevador"],
+          ["Bounce", "Rebota al llegar, como una pelota"],
+          ["Elastic", "Se pasa y regresa, como un resorte"]
+        ],
+        "resalta": 0
+      }
+    },
+    {
+      "parte": "Si algo no funciona",
+      "i": "bug",
+      "t": "Errores comunes",
+      "s": "Si la plataforma cae al piso, le falta Anchored. Si no se mueve nada, revisa que Mover sea un Script (no LocalScript) y que esté DENTRO de Plataforma. Abre View → Output: si hay un mensaje rojo, lee en qué línea falló; casi siempre es una letra, una llave o un paréntesis de menos, o una mayúscula mal escrita (Position, no position). Si se mueve de lado o hacia abajo, revisa el número del medio en Vector3.new."
+    },
+    {
+      "parte": "Para recordar",
+      "i": "lightbulb",
+      "t": "La receta de cualquier tween",
+      "s": "Sirve para animar casi cualquier cosa del mapa: 1) guarda la pieza, 2) decide cómo termina (una posición, un tamaño, un color...), 3) crea el TweenInfo con la duración, 4) crea el tween con TweenService:Create, 5) arráncalo con Play. Cambia la propiedad entre llaves y animas otra cosa."
+    },
+    {
+      "parte": "Para recordar",
+      "i": "flag",
+      "t": "Resumen",
+      "s": "Creaste una plataforma anclada con un Script adentro. Con TweenService hiciste dos animaciones, subir y bajar. Con Play las arrancas, con Completed:Wait() esperas a que terminen, y con while true do las repites para siempre. ¡Cambia los números y los estilos y mira qué pasa!"
+    }
+  ],
+  "reto": "Crea una PUERTA que se abra sola: una pieza alta y delgada que suba 8 y luego baje. Pista: copia la Plataforma, cámbiale el nombre y el tamaño, y cambia Vector3.new(0, 10, 0) por Vector3.new(0, 8, 0). Extra: en vez de while true, agrega un ProximityPrompt dentro de la puerta y usa prompt.Triggered:Connect(function() ... end) para que solo se abra cuando el jugador presione E (como en «Vende tu Tool»). Otro extra: anima Color o Transparency en lugar de Position."
+}
