@@ -201,12 +201,11 @@
       "parte": "Parte 6: El script",
       "i": "users",
       "t": "Busca los jugadores y elige la estadística",
-      "s": "Guarda el servicio Players y escribe el nombre de la estadística que mostrará este tablero. Esa línea es la única que cambiarás en cada tablero.",
+      "s": "Primero guarda el servicio Players. Después escribe en ESTADISTICA el nombre de la estadística que mostrará este tablero: esa línea es la única que cambiarás en cada tablero.",
       "donde": "Script (dentro de SurfaceGui)",
       "add": [
         "local Players = game:GetService(\"Players\")",
         "",
-        "-- Nombre de la estadística que muestra este tablero",
         "local ESTADISTICA = \"Wins\""
       ],
       "why": "Players es el servicio donde Roblox guarda a todos los jugadores. ESTADISTICA va en mayúsculas porque es un valor que decidimos nosotros y casi no cambia. Debe coincidir exacto con el Name del IntValue que creaste en leaderstats."
@@ -215,11 +214,10 @@
       "parte": "Parte 6: El script",
       "i": "search",
       "t": "Busca los objetos del tablero",
-      "s": "Guarda la SurfaceGui, la lista y el molde en variables.",
+      "s": "Guarda en variables los objetos del tablero: la SurfaceGui (el padre del script), la lista donde irán las filas y el molde Plantilla.",
       "donde": "Script (dentro de SurfaceGui)",
       "add": [
         "",
-        "-- Los objetos del tablero",
         "local gui = script.Parent",
         "local lista = gui:WaitForChild(\"ScrollingFrame\")",
         "local plantilla = gui:WaitForChild(\"Plantilla\")"
