@@ -89,6 +89,12 @@
         "nivel": "Fácil"
       },
       {
+        "id": "tablero",
+        "icono": "layout-dashboard",
+        "titulo": "Tablero de estadísticas en el mundo: SurfaceGui",
+        "nivel": "Medio"
+      },
+      {
         "id": "tool",
         "icono": "backpack",
         "titulo": "Crea un Tool: objeto que se recoge y se suelta",
