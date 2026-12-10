@@ -1,0 +1,416 @@
+{
+  "pasos": [
+    {
+      "parte": "Antes de empezar",
+      "i": "target",
+      "t": "Lo que vamos a lograr",
+      "s": "Vamos a construir un tablero en el mundo: una Part con una pantalla encima que muestra a cada jugador con una de sus estadísticas, por ejemplo Wins, Losses o Dinero. Todavía no programamos cómo se ganan esos valores: dejamos el tablero listo para que, cuando los guardes, aparezcan solos. Lo haremos con porcentajes, así funciona igual en una Part chica o gigante, y lo repites para cada tablero que quieras."
+    },
+    {
+      "parte": "Antes de empezar",
+      "i": "table",
+      "t": "Un tablero, una estadística",
+      "s": "Cada tablero muestra UNA estadística. Para tener varios, haces varios tableros: todos iguales, cambiando solo el título y el nombre de la estadística.",
+      "tabla": {
+        "cols": [
+          "Tablero",
+          "Título",
+          "Estadística"
+        ],
+        "filas": [
+          [
+            "1",
+            "🏆 TOP WINS",
+            "Wins"
+          ],
+          [
+            "2",
+            "💀 TOP LOSSES",
+            "Losses"
+          ],
+          [
+            "3",
+            "💰 TOP DINERO",
+            "Dinero"
+          ]
+        ],
+        "resalta": 2
+      }
+    },
+    {
+      "parte": "Antes de empezar",
+      "i": "folder-tree",
+      "t": "Así quedará tu Explorer",
+      "s": "En Workspace tendrás una Part con una SurfaceGui adentro. Dentro de la SurfaceGui van cuatro cosas: Titulo (TextLabel), ScrollingFrame (con un UIListLayout adentro), Plantilla (otro TextLabel) y un Script (no LocalScript). Como hay dos TextLabel, les ponemos nombres distintos para no confundirlos. Usa los nombres exactos: el código busca los objetos por nombre."
+    },
+    {
+      "parte": "Parte 1: La estadística",
+      "i": "wallet",
+      "t": "¿Ya tienes leaderstats?",
+      "s": "El tablero lee los datos de la carpeta leaderstats de cada jugador. Si aún no la tienes, haz primero el tutorial «Crea el dinero de tu juego»: ahí creas el Script Cartera con la carpeta leaderstats y la estadística Dinero. Si ya lo hiciste, puedes usar Dinero en tu primer tablero y saltarte el siguiente paso."
+    },
+    {
+      "parte": "Parte 1: La estadística",
+      "i": "plus",
+      "t": "Crea Wins",
+      "s": "Abre tu Script Cartera. Pega estas líneas dentro de PlayerAdded, justo antes del end) final. Es la misma receta de Dinero con otro nombre. Para Losses u otra estadística repites estas líneas cambiando los nombres.",
+      "donde": "Cartera (Script en ServerScriptService)",
+      "inside": 1,
+      "add": [
+        "",
+        "\tlocal wins = Instance.new(\"IntValue\")",
+        "\twins.Name = \"Wins\"",
+        "\twins.Value = 0",
+        "\twins.Parent = leaderstats"
+      ],
+      "why": "Es otra columna en la lista de jugadores. Name = \"Wins\" es el nombre que el tablero va a buscar, así que tiene que escribirse exactamente igual en el tablero, con la W mayúscula. Value = 0 porque todavía nadie gana nada: más adelante tu juego cambiará este número."
+    },
+    {
+      "parte": "Parte 2: La Part y la SurfaceGui",
+      "i": "box",
+      "t": "Crea la Part",
+      "s": "En Workspace inserta una Part. Estírala con Size para que parezca un tablero y actívale Anchored para que no se caiga. Déjala con el nombre Part."
+    },
+    {
+      "parte": "Parte 2: La Part y la SurfaceGui",
+      "i": "monitor",
+      "t": "Agrega la SurfaceGui",
+      "s": "Dentro de Part toca + y agrega una SurfaceGui. Es una pantalla pegada a una cara de la Part. En su propiedad Face elige la cara donde quieres ver el tablero, por ejemplo Front."
+    },
+    {
+      "parte": "Parte 2: La Part y la SurfaceGui",
+      "i": "scaling",
+      "t": "Haz que la pantalla crezca con la Part",
+      "s": "En la SurfaceGui cambia SizingMode a PixelsPerStud y deja PixelsPerStud en 50. Así la pantalla tiene más píxeles cuando la Part es grande y menos cuando es chica: siempre cubre toda la cara sin estirarse."
+    },
+    {
+      "parte": "Parte 3: Tamaños con porcentajes",
+      "i": "ruler",
+      "t": "Size tiene cuatro números",
+      "s": "En Size y Position verás algo como {0, 200}, {0, 50}. Son dos pares: el primero es el ancho (X) y el segundo es el alto (Y). Cada par tiene Scale (porcentaje) y Offset (píxeles): {ScaleX, OffsetX}, {ScaleY, OffsetY}. Puedes escribirlo tal cual en la propiedad.",
+      "tabla": {
+        "cols": [
+          "Escribes",
+          "Ancho",
+          "Alto"
+        ],
+        "filas": [
+          [
+            "{1, 0}, {1, 0}",
+            "100 % del ancho",
+            "100 % del alto"
+          ],
+          [
+            "{0.5, 0}, {0.2, 0}",
+            "50 % del ancho",
+            "20 % del alto"
+          ],
+          [
+            "{0, 200}, {0, 50}",
+            "200 píxeles",
+            "50 píxeles"
+          ]
+        ],
+        "resalta": 0
+      }
+    },
+    {
+      "parte": "Parte 3: Tamaños con porcentajes",
+      "i": "percent",
+      "t": "Regla de oro: usa solo Scale",
+      "s": "Scale va de 0 a 1: 0 es 0 %, 0.5 es 50 % y 1 es 100 % del objeto que lo contiene. Los píxeles (Offset) miden siempre lo mismo, aunque el tablero cambie, y en una Part grande se ven diminutos. Por eso aquí usamos solo Scale: el número va en el primer casillero de cada par y el Offset se queda en 0."
+    },
+    {
+      "parte": "Parte 3: Tamaños con porcentajes",
+      "i": "layers",
+      "t": "Reparte el tablero",
+      "s": "Piensa el tablero como una hoja de 100 %. El título ocupa la parte de arriba y la lista el resto. La lista empieza justo donde termina el título y las dos partes siempre suman 1. Si quisieras un título más alto, por ejemplo 0.2, la lista empezaría en 0.2 y mediría 0.8.",
+      "tabla": {
+        "cols": [
+          "Objeto",
+          "Position",
+          "Size"
+        ],
+        "filas": [
+          [
+            "Titulo",
+            "{0, 0}, {0, 0}",
+            "{1, 0}, {0.15, 0}"
+          ],
+          [
+            "ScrollingFrame",
+            "{0, 0}, {0.15, 0}",
+            "{1, 0}, {0.85, 0}"
+          ]
+        ],
+        "resalta": 2
+      }
+    },
+    {
+      "parte": "Parte 4: El título",
+      "i": "type",
+      "t": "Crea Titulo",
+      "s": "Dentro de SurfaceGui agrega un TextLabel y renómbralo Titulo. Pon Position {0, 0}, {0, 0} y Size {1, 0}, {0.15, 0}. En Text escribe 🏆 TOP WINS y activa TextScaled para que la letra se adapte al tamaño. Dale un BackgroundColor3 oscuro y TextColor3 blanco para que se vea como encabezado."
+    },
+    {
+      "parte": "Parte 5: La lista",
+      "i": "list",
+      "t": "Crea el ScrollingFrame",
+      "s": "Dentro de SurfaceGui (afuera de Titulo) agrega un ScrollingFrame y deja ese nombre. Pon Position {0, 0}, {0.15, 0} y Size {1, 0}, {0.85, 0}. Pon CanvasSize {0, 0}, {1, 0}, ScrollBarThickness 0 y BackgroundTransparency 1. Con ese CanvasSize la lista mide lo mismo que su ventana, y así los porcentajes de las filas se calculan sobre la lista."
+    },
+    {
+      "parte": "Parte 5: La lista",
+      "i": "rows-3",
+      "t": "Agrega el UIListLayout",
+      "s": "Dentro del ScrollingFrame toca + y agrega un UIListLayout. Él acomoda las filas una debajo de otra, sin que tengas que calcular posiciones. No hace falta cambiarle nada."
+    },
+    {
+      "parte": "Parte 5: La lista",
+      "i": "copy",
+      "t": "Crea Plantilla, el molde de cada fila",
+      "s": "Dentro de SurfaceGui (afuera del ScrollingFrame) agrega un TextLabel y llámalo Plantilla. Pon Size {1, 0}, {0.1, 0}: cada fila ocupará todo el ancho de la lista y el 10 % de su alto. Activa TextScaled y desactiva TextWrapped para que el nombre quede en una sola línea. Si tu Part es oscura, pon TextColor3 blanco. Al final desmarca Visible: es solo el molde, el script hará copias.",
+      "tabla": {
+        "cols": [
+          "Alto de Plantilla",
+          "Filas que caben"
+        ],
+        "filas": [
+          [
+            "0.2",
+            "5"
+          ],
+          [
+            "0.1",
+            "10"
+          ],
+          [
+            "0.05",
+            "20"
+          ]
+        ],
+        "resalta": 1
+      }
+    },
+    {
+      "parte": "Parte 6: El script",
+      "i": "file-plus",
+      "t": "Crea el Script",
+      "s": "Dentro de SurfaceGui toca + y agrega un Script (no LocalScript). Ábrelo con doble clic y borra el print(\"Hello world!\"). Es un Script normal porque el servidor es quien conoce las estadísticas de todos los jugadores."
+    },
+    {
+      "parte": "Parte 6: El script",
+      "i": "users",
+      "t": "Busca los jugadores y elige la estadística",
+      "s": "Guarda el servicio Players y escribe el nombre de la estadística que mostrará este tablero. Esa línea es la única que cambiarás en cada tablero.",
+      "donde": "Script (dentro de SurfaceGui)",
+      "add": [
+        "local Players = game:GetService(\"Players\")",
+        "",
+        "-- Nombre de la estadística que muestra este tablero",
+        "local ESTADISTICA = \"Wins\""
+      ],
+      "why": "Players es el servicio donde Roblox guarda a todos los jugadores. ESTADISTICA va en mayúsculas porque es un valor que decidimos nosotros y casi no cambia. Debe coincidir exacto con el Name del IntValue que creaste en leaderstats."
+    },
+    {
+      "parte": "Parte 6: El script",
+      "i": "search",
+      "t": "Busca los objetos del tablero",
+      "s": "Guarda la SurfaceGui, la lista y el molde en variables.",
+      "donde": "Script (dentro de SurfaceGui)",
+      "add": [
+        "",
+        "-- Los objetos del tablero",
+        "local gui = script.Parent",
+        "local lista = gui:WaitForChild(\"ScrollingFrame\")",
+        "local plantilla = gui:WaitForChild(\"Plantilla\")"
+      ],
+      "why": "script.Parent es el padre del script, o sea la SurfaceGui. WaitForChild espera a que el objeto exista y lo devuelve. Si cambiaste un nombre, aquí tienes que escribir el mismo."
+    },
+    {
+      "parte": "Parte 6: El script",
+      "i": "user-plus",
+      "t": "Crea la función de un jugador",
+      "s": "Esta función dibuja la fila de UN jugador. Por ahora queda vacía; la llenamos en los siguientes pasos.",
+      "donde": "Script (dentro de SurfaceGui)",
+      "add": [
+        "",
+        "local function agregarJugador(player)",
+        "end"
+      ],
+      "why": "Una función es una receta guardada con un nombre. Cada vez que la llamemos con un jugador, hará la fila de ese jugador. Así no repetimos código para cada persona."
+    },
+    {
+      "parte": "Parte 6: El script",
+      "i": "hourglass",
+      "t": "Espera sus datos",
+      "s": "Dentro de la función, con una tabulación, busca la carpeta leaderstats del jugador y su estadística.",
+      "donde": "Script (dentro de SurfaceGui)",
+      "inside": 1,
+      "add": [
+        "\tlocal leaderstats = player:WaitForChild(\"leaderstats\", 10)",
+        "\tif not leaderstats then return end",
+        "\tlocal stat = leaderstats:WaitForChild(ESTADISTICA, 10)",
+        "\tif not stat then return end"
+      ],
+      "why": "Cuando alguien entra, el otro script todavía puede estar creando sus estadísticas, por eso esperamos con WaitForChild. El 10 es el máximo de segundos de espera. Si no aparece, return sale de la función y no pasa nada, en vez de romper el script."
+    },
+    {
+      "parte": "Parte 6: El script",
+      "i": "copy",
+      "t": "Copia el molde",
+      "s": "Agrega dentro de la función. Crea la fila de este jugador a partir de Plantilla.",
+      "donde": "Script (dentro de SurfaceGui)",
+      "inside": 1,
+      "add": [
+        "",
+        "\tlocal fila = plantilla:Clone()",
+        "\tfila.Name = player.Name",
+        "\tfila.Visible = true"
+      ],
+      "why": "Clone hace una copia exacta de Plantilla, con su tamaño y su estilo. Le ponemos el nombre del jugador para encontrarla después, y Visible = true porque el molde estaba oculto. Todavía no la metemos a la lista: lo haremos al final."
+    },
+    {
+      "parte": "Parte 6: El script",
+      "i": "pencil",
+      "t": "Escribe el texto de la fila",
+      "s": "Agrega dentro de la función. Es una mini función que pone el nombre y el valor en la fila.",
+      "donde": "Script (dentro de SurfaceGui)",
+      "inside": 1,
+      "add": [
+        "",
+        "\tlocal function actualizar()",
+        "\t\tfila.Text = player.Name .. \"  |  \" .. stat.Value",
+        "\tend",
+        "\tactualizar()"
+      ],
+      "why": "Los dos puntos (..) pegan textos. stat.Value es el número guardado en el IntValue. Llamamos a actualizar() una vez para que la fila nazca ya con el valor actual."
+    },
+    {
+      "parte": "Parte 6: El script",
+      "i": "refresh-cw",
+      "t": "Actualiza y muestra la fila",
+      "s": "Agrega dentro de la función, con una tabulación. Por último, la fila se actualiza sola y se mete a la lista.",
+      "donde": "Script (dentro de SurfaceGui)",
+      "inside": 1,
+      "add": [
+        "",
+        "\tstat.Changed:Connect(actualizar)",
+        "\tfila.Parent = lista"
+      ],
+      "why": "Changed es un evento: se dispara cada vez que el número cambia. Connect dice «cuando eso pase, ejecuta actualizar». Así el tablero se corrige solo cuando tu juego cambie las Wins. Parent = lista va al final: hasta que la fila tiene padre, nadie la ve."
+    },
+    {
+      "parte": "Parte 6: El script",
+      "i": "users",
+      "t": "Jugadores que ya estaban",
+      "s": "Ahora usamos la función con los jugadores que ya están en el juego cuando carga el tablero.",
+      "donde": "Script (dentro de SurfaceGui)",
+      "add": [
+        "",
+        "for _, player in Players:GetPlayers() do",
+        "\ttask.spawn(agregarJugador, player)",
+        "end"
+      ],
+      "why": "GetPlayers da la lista de jugadores actuales y for repite lo de adentro una vez por cada uno. task.spawn ejecuta cada llamada por separado para que la espera de uno no detenga a los demás."
+    },
+    {
+      "parte": "Parte 6: El script",
+      "i": "log-in",
+      "t": "Jugadores nuevos",
+      "s": "Y la misma función para cada jugador que entre después.",
+      "donde": "Script (dentro de SurfaceGui)",
+      "add": [
+        "",
+        "Players.PlayerAdded:Connect(agregarJugador)"
+      ],
+      "why": "PlayerAdded se dispara cada vez que entra alguien y le pasa el jugador a la función, que dibuja su fila."
+    },
+    {
+      "parte": "Parte 6: El script",
+      "i": "log-out",
+      "t": "Cuando alguien se va",
+      "s": "Escribe las 2 líneas. Luego agrega lo de adentro en el siguiente paso.",
+      "donde": "Script (dentro de SurfaceGui)",
+      "add": [
+        "",
+        "Players.PlayerRemoving:Connect(function(player)",
+        "end)"
+      ],
+      "why": "PlayerRemoving se dispara cuando un jugador sale del juego. Lo usamos para borrar su fila y que el tablero no se llene de jugadores que ya se fueron."
+    },
+    {
+      "parte": "Parte 6: El script",
+      "i": "trash-2",
+      "t": "Borra su fila",
+      "s": "Agrega dentro, con una tabulación.",
+      "donde": "Script (dentro de SurfaceGui)",
+      "inside": 1,
+      "add": [
+        "\tlocal fila = lista:FindFirstChild(player.Name)",
+        "\tif fila then",
+        "\t\tfila:Destroy()",
+        "\tend"
+      ],
+      "why": "Buscamos en la lista la fila con el nombre del jugador. Si existe, Destroy la borra. El if evita un error si la fila nunca llegó a crearse."
+    },
+    {
+      "parte": "Parte 7: Pruébalo",
+      "i": "play",
+      "t": "¡A probar!",
+      "s": "Presiona Play (F5) y mira la cara de la Part. Verás el título arriba y una fila con tu nombre y el valor de Wins, que por ahora es 0.",
+      "tabla": {
+        "cols": [
+          "🏆 TOP WINS"
+        ],
+        "filas": [
+          [
+            "TuNombre  |  0"
+          ]
+        ],
+        "resalta": 0
+      }
+    },
+    {
+      "parte": "Parte 7: Pruébalo",
+      "i": "maximize",
+      "t": "Cámbiale el tamaño a la Part",
+      "s": "Detén el Play. Selecciona Part y cambia su Size a algo muy distinto, por ejemplo 40, 20, 1. Vuelve a darle Play. El título y las filas se ven igual de bien, porque todo está medido en porcentajes y no en píxeles."
+    },
+    {
+      "parte": "Parte 8: Más tableros",
+      "i": "copy",
+      "t": "Duplica el tablero",
+      "s": "Selecciona Part y presiona Ctrl + D. Mueve la copia a otro lugar. Ya trae la SurfaceGui, el título, la lista, Plantilla y el Script. Solo falta cambiar dos cosas. Antes, crea la estadística nueva en Cartera repitiendo el paso de Wins con el nombre que quieras (por ejemplo Losses)."
+    },
+    {
+      "parte": "Parte 8: Más tableros",
+      "i": "pencil",
+      "t": "Cambia la estadística del Script",
+      "s": "Abre el Script de la copia y reemplaza el valor de esta línea por el nombre de la otra estadística.",
+      "donde": "Script de la copia (dentro de su SurfaceGui)",
+      "add": [
+        "local ESTADISTICA = \"Losses\""
+      ],
+      "why": "Es la única línea que cambia entre tableros. El resto del script es idéntico: busca el nombre que pongas aquí en la carpeta leaderstats de cada jugador."
+    },
+    {
+      "parte": "Parte 8: Más tableros",
+      "i": "type",
+      "t": "Cambia el título",
+      "s": "En el Titulo de la copia cambia Text a 💀 TOP LOSSES (o el que corresponda). Revisa que ESTADISTICA coincida con el Name del IntValue, con mayúsculas y minúsculas iguales."
+    },
+    {
+      "parte": "Si algo no funciona",
+      "i": "bug",
+      "t": "Errores comunes",
+      "s": "Si no ves nada, prueba otra Face en la SurfaceGui y revisa que SizingMode sea PixelsPerStud. Si ves el título pero no las filas, revisa que CanvasSize del ScrollingFrame sea {0, 0}, {1, 0} y que Plantilla esté afuera del ScrollingFrame. Si el nombre se parte en dos líneas, desactiva TextWrapped en Plantilla. Si el Output dice «Infinite yield possible», ESTADISTICA no coincide con el nombre del IntValue o falta el script Cartera. Revisa que el script sea Script y no LocalScript, y que no haya otro Script suelto dentro de Part con errores en rojo."
+    },
+    {
+      "parte": "Para recordar",
+      "i": "flag",
+      "t": "Resumen",
+      "s": "Hiciste un tablero que funciona en cualquier tamaño de Part. Scale es porcentaje y Offset son píxeles: en tableros usamos solo Scale. El título y la lista se reparten el 100 % de la pantalla. Plantilla es el molde, el script saca una copia por jugador y Changed la mantiene al día. Para otro tablero duplicas la Part y cambias ESTADISTICA y el título."
+    }
+  ],
+  "reto": "Crea un segundo tablero «TOP LOSSES» con la estadística Losses y otro «TOP DINERO» con Dinero, cada uno con un tamaño de Part diferente. Extra: haz que la lista se ordene de mayor a menor. Pista: pon fila.LayoutOrder = -stat.Value dentro de actualizar, y deja el SortOrder del UIListLayout en LayoutOrder."
+}
