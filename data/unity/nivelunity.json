@@ -1,0 +1,345 @@
+{
+  "pasos": [
+    {
+      "parte": "Antes de empezar",
+      "i": "target",
+      "t": "Lo que vamos a lograr",
+      "s": "Vas a armar un nivel completo en su propia escena: un fondo que llena la pantalla, un suelo sólido, plataformas en el aire, los puntos donde aparecen tu héroe y tu enemigo, y la cámara bien encuadrada. Aún no hay código del nivel, solo el diseño. Los pasos son los mismos para el Nivel 1, el 2 o el 5."
+    },
+    {
+      "parte": "Antes de empezar",
+      "i": "layers",
+      "t": "¿Por qué una escena por nivel?",
+      "s": "Cada nivel vive en su propia escena (un archivo .unity). La escena del menú es otra distinta. Así no se mezcla el menú con el nivel, y si trabajas en equipo, cada quien edita una escena diferente y Unity Version Control no tiene conflictos.",
+      "tabla": {
+        "cols": [
+          "Escena",
+          "Qué contiene",
+          "Quién la edita"
+        ],
+        "filas": [
+          [
+            "Menu (o SampleScene)",
+            "El menú de inicio y el mapa de niveles",
+            "Quien hace el menú"
+          ],
+          [
+            "Nivel1",
+            "Fondo, suelo, plataformas, spawns, enemigo",
+            "Quien diseña el Nivel 1"
+          ],
+          [
+            "Nivel2, Nivel3...",
+            "Lo mismo, con otro diseño",
+            "Quien diseña ese nivel"
+          ]
+        ],
+        "resalta": 0
+      }
+    },
+    {
+      "parte": "Antes de empezar",
+      "i": "folder-tree",
+      "t": "Así quedará tu Hierarchy",
+      "s": "Al final tendrás estos objetos. Usa los nombres exactos para que tu equipo los encuentre rápido. Main Camera ya viene en la escena nueva.",
+      "tabla": {
+        "cols": [
+          "Objeto",
+          "Tipo",
+          "Para qué sirve"
+        ],
+        "filas": [
+          [
+            "Main Camera",
+            "Ya existe",
+            "Lo que se ve en pantalla"
+          ],
+          [
+            "Fondo",
+            "Sprite",
+            "La imagen detrás de todo"
+          ],
+          [
+            "Entorno",
+            "Vacío (carpeta)",
+            "Agrupa Suelo y Plataformas"
+          ],
+          [
+            "Suelo",
+            "Sprite + Box Collider 2D",
+            "Donde caminan los personajes"
+          ],
+          [
+            "Plataformas",
+            "Vacío (carpeta)",
+            "Las plataformas en el aire"
+          ],
+          [
+            "Spawns",
+            "Vacío (carpeta)",
+            "Agrupa los puntos de aparición"
+          ],
+          [
+            "SpawnJugador y SpawnEnemigo",
+            "Vacíos",
+            "Marcan dónde aparece cada quien"
+          ],
+          [
+            "Personajes",
+            "Vacío (carpeta)",
+            "Aquí van el héroe y el enemigo"
+          ]
+        ],
+        "resalta": 0
+      }
+    },
+    {
+      "parte": "Antes de empezar",
+      "i": "folder-plus",
+      "t": "Prepara tus carpetas",
+      "s": "En la ventana Project, dentro de Assets, crea estas carpetas con clic derecho, Create, Folder: Scenes, Sprites (con Fondos, Plataformas y Enemigos adentro), Prefabs (con Plataformas y Enemigos), Animations y Scripts. Importante: mueve y renombra archivos siempre desde la ventana Project de Unity, nunca desde el Explorador de Windows, porque se rompen las referencias."
+    },
+    {
+      "parte": "Parte 1: La escena",
+      "i": "file-plus",
+      "t": "Crea la escena",
+      "s": "Menú File, New Scene. Elige la plantilla 2D (Built-in) y pulsa Create."
+    },
+    {
+      "parte": "Parte 1: La escena",
+      "i": "save",
+      "t": "Guárdala con nombre",
+      "s": "Menú File, Save As. Entra a la carpeta Assets/Scenes y guárdala como Nivel1 (sin espacios ni acentos). Para otro nivel, solo cambia el número: Nivel2, Nivel3..."
+    },
+    {
+      "parte": "Parte 1: La escena",
+      "i": "list-checks",
+      "t": "Agrégala al Build",
+      "s": "Menú File, Build Profiles (en versiones anteriores, Build Settings). Con Nivel1 abierta, pulsa Add Open Scenes. Sin esto, el menú nunca podrá cargar tu nivel. La escena del menú debe ser la número 0 y Nivel1 la 1."
+    },
+    {
+      "parte": "Parte 2: La jerarquía",
+      "i": "boxes",
+      "t": "Crea las carpetas vacías",
+      "s": "En la Hierarchy, clic derecho en un espacio vacío, Create Empty. Renómbralo con F2. Crea 3 objetos: Entorno, Spawns y Personajes. El Fondo no es un vacío: será el sprite que pondrás en la Parte 4."
+    },
+    {
+      "parte": "Parte 2: La jerarquía",
+      "i": "move-diagonal",
+      "t": "Hazlos hijos",
+      "s": "Para meter un objeto dentro de otro, arrástralo encima del padre en la Hierarchy. Crea un vacío dentro de Entorno llamado Plataformas (el Suelo lo crearemos después). Crea dos vacíos dentro de Spawns: SpawnJugador y SpawnEnemigo."
+    },
+    {
+      "parte": "Parte 2: La jerarquía",
+      "i": "rotate-ccw",
+      "t": "Resetea los Transform",
+      "s": "Error muy común: un vacío nace en una posición rara, por ejemplo (376, 187.5), y todos sus hijos la heredan. Selecciona Entorno, Plataformas, Spawns, SpawnJugador, SpawnEnemigo y Personajes con Ctrl+clic. En el Inspector, en la fila Transform, pulsa los tres puntitos (⋮) de la derecha y elige Reset. Todos deben quedar en Position (0, 0, 0)."
+    },
+    {
+      "parte": "Parte 2: La jerarquía",
+      "i": "eye",
+      "t": "Ponles un ícono visible",
+      "s": "Un objeto vacío no se ve en la escena. Selecciona SpawnJugador y en el Inspector pulsa el cubito de colores junto al nombre. Elige un ícono de color (por ejemplo, verde para el jugador y rojo para el enemigo). Haz lo mismo con SpawnEnemigo."
+    },
+    {
+      "parte": "Parte 3: La cámara",
+      "i": "video",
+      "t": "Configura Main Camera",
+      "s": "Selecciona Main Camera. En Transform: Position (0, 0, -10). La Z en -10 es obligatoria: si la cámara está en 0 no ve los sprites. En el componente Camera: Projection = Orthographic y Size = 5."
+    },
+    {
+      "parte": "Parte 3: La cámara",
+      "i": "monitor",
+      "t": "Revisa la pestaña Game",
+      "s": "Abre la pestaña Game (junto a Scene). Arriba a la izquierda hay un menú que dice Free Aspect: cámbialo a 16:9. Lo que se ve ahí es lo que verá el jugador. Todo tu nivel debe caber dentro de ese rectángulo."
+    },
+    {
+      "parte": "Parte 3: La cámara",
+      "i": "save",
+      "t": "Guarda",
+      "s": "Pulsa Ctrl+S para guardar la escena. En Unity un asterisco junto al nombre (Nivel1*) significa que hay cambios sin guardar."
+    },
+    {
+      "parte": "Parte 4: El fondo",
+      "i": "image",
+      "t": "Importa y prepara la imagen",
+      "s": "Arrastra tu imagen de fondo desde el Explorador de Windows a Assets/Sprites/Fondos en la ventana Project. Selecciónala y en el Inspector pon Texture Type = Sprite (2D and UI). Si es pixel art, pon también Filter Mode = Point (no filter) y Compression = None. Pulsa Apply. Tip: usa nombres sin espacios, por ejemplo NewYork.png."
+    },
+    {
+      "parte": "Parte 4: El fondo",
+      "i": "mountain",
+      "t": "Ponla en la escena",
+      "s": "Arrastra la imagen desde Project hasta la escena. Llámala Fondo. Position (0, 0, 0). En el Sprite Renderer pon Order in Layer = -10. Un número menor se dibuja detrás, así el fondo queda siempre atrás de todo."
+    },
+    {
+      "parte": "Parte 4: El fondo",
+      "i": "maximize",
+      "t": "Haz que llene la pantalla",
+      "s": "Si ves franjas de otro color a los lados en la pestaña Game, la imagen es pequeña. Opción manual: en Transform sube Scale (X, Y y Z iguales, por ejemplo 4, 4, 4) hasta cubrir todo. Para no hacerlo a ojo, usa el script del siguiente paso, que lo calcula solo."
+    },
+    {
+      "parte": "Parte 4: El fondo",
+      "i": "code",
+      "t": "Script que ajusta el fondo (opcional)",
+      "s": "En Project, dentro de Scripts, clic derecho, Create, C# Script (o MonoBehaviour Script). Llámalo AjustarFondo y arrástralo al objeto Fondo. Ábrelo, borra todo y escribe esto.",
+      "donde": "AjustarFondo.cs",
+      "add": [
+        "using UnityEngine;",
+        "",
+        "[ExecuteAlways]",
+        "[RequireComponent(typeof(SpriteRenderer))]",
+        "public class AjustarFondo : MonoBehaviour",
+        "{",
+        "\tvoid LateUpdate()",
+        "\t{",
+        "\t\tCamera cam = Camera.main;",
+        "\t\tSpriteRenderer sr = GetComponent<SpriteRenderer>();",
+        "\t\tif (cam == null || sr.sprite == null) return;",
+        "",
+        "\t\tfloat alto = cam.orthographicSize * 2f;",
+        "\t\tfloat ancho = alto * cam.aspect;",
+        "\t\tVector2 tam = sr.sprite.bounds.size;",
+        "",
+        "\t\tfloat escala = Mathf.Max(ancho / tam.x, alto / tam.y);",
+        "\t\ttransform.localScale = new Vector3(escala, escala, 1f);",
+        "\t\ttransform.position = new Vector3(cam.transform.position.x, cam.transform.position.y, 0f);",
+        "\t}",
+        "}"
+      ],
+      "why": "Calcula cuánto mide la pantalla de la cámara y escala la imagen para cubrirla sin deformarla. [ExecuteAlways] hace que funcione también en el editor, sin darle Play. Sirve para niveles de una sola pantalla; en niveles largos con cámara que se mueve el fondo se queda pegado a ella."
+    },
+    {
+      "parte": "Parte 5: El suelo",
+      "i": "square",
+      "t": "Crea el suelo",
+      "s": "Clic derecho en Entorno, 2D Object, Sprites, Square. Llámalo Suelo. Es un cuadrado temporal; después le pondrás tu propio sprite. Position (0, -4, 0) y Scale (20, 1, 1). Ajusta la altura en la pestaña Game para que quede en la franja de abajo."
+    },
+    {
+      "parte": "Parte 5: El suelo",
+      "i": "shield",
+      "t": "Hazlo sólido",
+      "s": "Con Suelo seleccionado, Add Component, Box Collider 2D. Debe ir en este mismo objeto, el que tiene el Sprite Renderer. Si lo pones en un padre vacío, el collider no coincide con el dibujo. En la pestaña Scene debe verse un contorno verde alrededor."
+    },
+    {
+      "parte": "Parte 5: El suelo",
+      "i": "tag",
+      "t": "Crea la Layer Ground",
+      "s": "En el Inspector, el menú Layer (arriba a la derecha), Add Layer. En un campo libre (User Layer 6) escribe Ground. Vuelve a seleccionar Suelo y en Layer elige Ground. Si pregunta por los hijos, elige Yes. Quien programa el salto usa esta capa para saber si el personaje pisa el suelo."
+    },
+    {
+      "parte": "Parte 5: El suelo",
+      "i": "layers",
+      "t": "Ordena lo que se ve",
+      "s": "En el Sprite Renderer de Suelo pon Order in Layer = 0. Como el fondo está en -10, el suelo se ve al frente."
+    },
+    {
+      "parte": "Parte 5: El suelo",
+      "i": "paintbrush",
+      "t": "Cambia el cuadrado por tu sprite",
+      "s": "Importa tu sprite de suelo a Assets/Sprites/Plataformas y ponlo como Sprite (2D and UI), Apply. En el Sprite Renderer de Suelo arrastra tu sprite al campo Sprite. Si se deforma al estirarlo, pon Draw Mode = Tiled y Tile Mode = Adaptive para que se repita en vez de estirarse. Si aparece un aviso amarillo de Sprite Tiling, selecciona el sprite en Project, cambia Mesh Type a Full Rect y pulsa Apply."
+    },
+    {
+      "parte": "Parte 5: El suelo",
+      "i": "flask-conical",
+      "t": "Prueba que sea sólido",
+      "s": "Crea un cuadrado temporal (2D Object, Sprites, Square) arriba del suelo. Add Component, Rigidbody 2D y Add Component, Box Collider 2D. Usa solo componentes que digan 2D. Pulsa Play: el cuadrado debe caer y quedarse apoyado. Si atraviesa el suelo, revisa la sección de errores al final. Cuando funcione, bórralo."
+    },
+    {
+      "parte": "Parte 6: Plataformas en el aire",
+      "i": "layout-panel-top",
+      "t": "Crea una plataforma",
+      "s": "Clic derecho en Plataformas, 2D Object, Sprites, Square (o arrastra tu sprite de plataforma). Llámala Plataforma. Colócala en el aire, por ejemplo Position (3, -1, 0) y Scale (4, 0.5, 1). Add Component, Box Collider 2D, y en Layer elige Ground."
+    },
+    {
+      "parte": "Parte 6: Plataformas en el aire",
+      "i": "package",
+      "t": "Conviértela en prefab",
+      "s": "Arrastra Plataforma desde la Hierarchy a Assets/Prefabs/Plataformas. Se vuelve azul en la Hierarchy: ahora es un prefab. Si cambias el prefab, todas las copias cambian igual."
+    },
+    {
+      "parte": "Parte 6: Plataformas en el aire",
+      "i": "copy",
+      "t": "Duplica las que necesites",
+      "s": "Selecciona Plataforma en la Hierarchy y pulsa Ctrl+D para duplicar. Muévela a otra altura o posición. Mantén todas dentro de la carpeta Plataformas y dentro de lo que ve la cámara. Un nivel se arma colocando prefabs como piezas."
+    },
+    {
+      "parte": "Parte 6: Plataformas en el aire",
+      "i": "arrow-up-from-line",
+      "t": "Plataforma que se cruza desde abajo (opcional)",
+      "s": "Selecciona una plataforma y en su Box Collider 2D marca Used By Effector. Add Component, Platform Effector 2D. Ahora el personaje puede saltar a través de ella desde abajo y aterrizar encima."
+    },
+    {
+      "parte": "Parte 7: Puntos de aparición",
+      "i": "map-pin",
+      "t": "Coloca los spawns",
+      "s": "Mueve SpawnJugador a la izquierda del suelo y SpawnEnemigo a la derecha, un poco arriba del piso (por ejemplo Y = -3). Si tu wireframe los pone en otro lugar, sigue tu dibujo. Son solo marcas de posición."
+    },
+    {
+      "parte": "Parte 7: Puntos de aparición",
+      "i": "user",
+      "t": "Pon a tu héroe",
+      "s": "Arrastra el prefab de tu personaje desde Project a la carpeta Personajes de la Hierarchy. Escribe en su Position los mismos valores X e Y que tiene SpawnJugador. Si su movimiento aún no está en el proyecto, solo verás el sprite. Eso es normal: cuando tu equipo lo suba, haz Update workspace y ya se moverá."
+    },
+    {
+      "parte": "Parte 8: Un enemigo (opcional)",
+      "i": "swords",
+      "t": "Crea el enemigo",
+      "s": "Arrastra el primer frame de tu enemigo desde Project a Personajes. Llámalo Enemigo. Add Component, Rigidbody 2D y marca Freeze Rotation Z en Constraints. Add Component, Box Collider 2D y ajusta el contorno al cuerpo."
+    },
+    {
+      "parte": "Parte 8: Un enemigo (opcional)",
+      "i": "clapperboard",
+      "t": "Crea sus animaciones",
+      "s": "En Project, selecciona todos los frames de una animación (por ejemplo, caminar), arrástralos a la escena y Unity pide un nombre para el clip y crea el Animator solo. Guarda los clips en Assets/Animations. Repite con cada animación (idle, caminar, atacar)."
+    },
+    {
+      "parte": "Parte 8: Un enemigo (opcional)",
+      "i": "package",
+      "t": "Hazlo prefab y colócalo",
+      "s": "Arrastra Enemigo a Assets/Prefabs/Enemigos para crear el prefab. Después ponlo en la misma posición X e Y de SpawnEnemigo."
+    },
+    {
+      "parte": "Parte 9: Pruébalo y compártelo",
+      "i": "play",
+      "t": "¡A probar!",
+      "s": "Guarda con Ctrl+S y pulsa Play. Debes ver el fondo llenando la pantalla, el suelo sólido y todo cabiendo en la vista de Game. Revisa que nada se caiga y que las plataformas se vean al frente del fondo."
+    },
+    {
+      "parte": "Parte 9: Pruébalo y compártelo",
+      "i": "git-merge",
+      "t": "Sube tus cambios",
+      "s": "Si usan Unity Version Control, haz Check in de Nivel1.unity, los sprites, los prefabs y los scripts nuevos. Siempre se suben junto con sus archivos .meta. No subas ProjectSettings/SceneTemplateSettings.json ni nada de la carpeta Packages. Antes de empezar un nivel, avisa a tu equipo para que nadie edite esa misma escena."
+    },
+    {
+      "parte": "Parte 9: Pruébalo y compártelo",
+      "i": "copy-plus",
+      "t": "¿Y el siguiente nivel?",
+      "s": "Repite todo igual: nueva escena (File, New Scene), guarda como Nivel2, agrégala al Build y arma el diseño. Para ir más rápido, en Project selecciona Nivel1.unity, pulsa Ctrl+D, renómbrala Nivel2 y cambia lo que necesites. Tus prefabs de plataformas y enemigos se reutilizan."
+    },
+    {
+      "parte": "Si algo no funciona",
+      "i": "bug",
+      "t": "El cubo atraviesa el suelo",
+      "s": "Revisa en orden: 1) Suelo tiene Box Collider 2D (con 2D) en el mismo objeto que el Sprite Renderer. 2) El cubo también tiene Box Collider 2D. 3) No mezclaste componentes 2D con 3D. 4) Is Trigger está desmarcado. 5) El suelo no tiene un Rigidbody 2D en Dynamic. Mira la pestaña Scene en Play: los contornos verdes deben tocarse."
+    },
+    {
+      "parte": "Si algo no funciona",
+      "i": "triangle-alert",
+      "t": "No puedo dar Play: errores rojos",
+      "s": "Si el primer error menciona un archivo en Library/PackageCache o Packages (por ejemplo, del paquete Timeline), alguien editó por accidente un archivo del paquete. Cierra Unity, borra la carpeta Library/PackageCache y ábrelo de nuevo. Unity la reconstruye sola. Para que no pase, nunca edites ni guardes scripts que se abren desde Packages; solo los de tu carpeta Assets."
+    },
+    {
+      "parte": "Si algo no funciona",
+      "i": "circle-help",
+      "t": "Otros problemas comunes",
+      "s": "No veo el botón Reset: está en los tres puntitos (⋮) del componente Transform, o clic derecho sobre la palabra Transform. Veo franjas a los lados del fondo: sube la Scale o usa AjustarFondo. El fondo se ve borroso: Filter Mode = Point y Compression = None. No veo nada en Game: la cámara debe estar en Z = -10. El sprite se deforma: Draw Mode = Tiled. El fondo tapa todo: su Order in Layer debe ser menor que el del suelo."
+    },
+    {
+      "parte": "Para recordar",
+      "i": "flag",
+      "t": "Resumen",
+      "s": "Un nivel es una escena con orden: carpetas vacías para organizar, cámara ortográfica en Z = -10, fondo atrás (-10), suelo y plataformas con Box Collider 2D en la layer Ground, y spawns que marcan dónde aparece cada personaje. Todo lo que se repite se vuelve prefab. Cuando tengas el nivel, cualquier otro se arma con la misma receta."
+    }
+  ],
+  "reto": "Arma un segundo nivel: crea la escena Nivel2 con otro fondo, un suelo con huecos y al menos 4 plataformas a distintas alturas. Reutiliza tus prefabs. Extra: pon una plataforma que se cruce desde abajo con Platform Effector 2D y un objeto suspendido en el aire (como una moneda con Box Collider 2D en Is Trigger)."
+}
